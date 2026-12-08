@@ -60,8 +60,7 @@ const ARTICLES: ArticleData[] = [
   {
     category: "MARKET OBSERVATIONS",
     title: "What really changed for buyers after Argyle closed",
-    summary:
-      "My view on how the closure has shaped the conversations I have with clients.",
+    summary: "My view on how the closure has shaped the conversations I have with clients.",
     imageUrl: INSIGHT_1_URL,
     content: [
       "In late 2020, after nearly four decades of producing more than 90 percent of the world's natural pink diamonds, the Argyle mine in Western Australia ceased operations. What was once a finite primary source transitioned immediately into an entirely secondary market.",
@@ -73,8 +72,7 @@ const ARTICLES: ArticleData[] = [
   {
     category: "COMMON MISCONCEPTIONS",
     title: "The misconceptions I hear most from first-time buyers",
-    summary:
-      "The assumptions worth unpacking before you look at a single stone.",
+    summary: "The assumptions worth unpacking before you look at a single stone.",
     imageUrl: INSIGHT_2_URL,
     content: [
       "One of the first misconceptions I address is the belief that carat weight dictates rarity above all else in pink diamonds. In white diamonds, a one-carat stone carries clear benchmarks; in natural pink diamonds, saturation of colour and the presence or absence of modifying undertones dominate the equation.",
@@ -112,9 +110,7 @@ const FULL_STORY_ARTICLE: ArticleData = {
 };
 
 function IndexPage() {
-  const [selectedArticle, setSelectedArticle] = useState<ArticleData | null>(
-    null
-  );
+  const [selectedArticle, setSelectedArticle] = useState<ArticleData | null>(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -179,20 +175,17 @@ function IndexPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               {/* Left Column */}
               <div className="lg:col-span-7 space-y-7">
-                <div className="eyebrow-label">
-                  Argyle pink diamonds · Sydney
-                </div>
+                <div className="eyebrow-label">Argyle pink diamonds · Sydney</div>
 
                 <h1 className="font-serif text-[46px] sm:text-[62px] lg:text-[76px] font-medium text-[#1F1B18] leading-[1.05] tracking-tight">
-                  Rare diamonds deserve a{" "}
-                  <span className="italic text-[#9A4A5E]">straight</span>{" "}
+                  Rare diamonds deserve a <span className="italic text-[#9A4A5E]">straight</span>{" "}
                   conversation.
                 </h1>
 
                 <p className="text-[19px] sm:text-[20px] text-[#4A433D] leading-[1.65] max-w-xl">
-                  I'm Daniel. For more than a decade I've helped Australian
-                  collectors and investors find, understand and own natural pink
-                  diamonds, from a first stone to a family portfolio.
+                  I'm Daniel. For more than a decade I've helped Australian collectors and investors
+                  find, understand and own natural pink diamonds, from a first stone to a family
+                  portfolio.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -202,10 +195,7 @@ function IndexPage() {
                   >
                     Read my story
                   </button>
-                  <button
-                    onClick={() => scrollToSection("contact")}
-                    className="btn-pill-secondary"
-                  >
+                  <button onClick={() => scrollToSection("contact")} className="btn-pill-secondary">
                     Start a conversation
                   </button>
                 </div>
@@ -271,16 +261,14 @@ function IndexPage() {
                 </h2>
 
                 <p className="text-[17px] sm:text-[18px] text-[#4A433D] leading-[1.65]">
-                  As a kid I'd visit Uncle Wally, my stepfather's uncle. He
-                  raised eight children, and somehow turned much of his modest
-                  home into a gemstone palace, cutting and polishing stones on
-                  his own lapidary wheel.
+                  As a kid I'd visit Uncle Wally, my stepfather's uncle. He raised eight children,
+                  and somehow turned much of his modest home into a gemstone palace, cutting and
+                  polishing stones on his own lapidary wheel.
                 </p>
 
                 <p className="text-[17px] sm:text-[18px] text-[#4A433D] leading-[1.65]">
-                  I'd never seen anything like it. That fascination never left,
-                  and today his collection is believed to be preserved at the
-                  Dalby Pioneer Park Museum.
+                  I'd never seen anything like it. That fascination never left, and today his
+                  collection is believed to be preserved at the Dalby Pioneer Park Museum.
                 </p>
 
                 <div className="pt-2">
@@ -316,8 +304,8 @@ function IndexPage() {
                   The same attention, at any size
                 </h3>
                 <p className="text-[16px] text-[#4A433D] leading-[1.65]">
-                  Whether it's a first diamond from $20,000 or a portfolio built
-                  over years, you get the same time, care and honesty from me.
+                  Whether it's a first diamond from $20,000 or a portfolio built over years, you get
+                  the same time, care and honesty from me.
                 </p>
               </div>
 
@@ -330,9 +318,8 @@ function IndexPage() {
                   Straight answers, including the hard ones
                 </h3>
                 <p className="text-[16px] text-[#4A433D] leading-[1.65]">
-                  Rare diamonds aren't right for everyone. I'd rather explain the
-                  trade-offs clearly than have you buy something you don't fully
-                  understand.
+                  Rare diamonds aren't right for everyone. I'd rather explain the trade-offs clearly
+                  than have you buy something you don't fully understand.
                 </p>
               </div>
 
@@ -345,8 +332,8 @@ function IndexPage() {
                   Confidence in every purchase
                 </h3>
                 <p className="text-[16px] text-[#4A433D] leading-[1.65]">
-                  Working with some of the rarest gemstones on earth comes with a
-                  responsibility to get the details right, every time.
+                  Working with some of the rarest gemstones on earth comes with a responsibility to
+                  get the details right, every time.
                 </p>
               </div>
             </div>
@@ -354,10 +341,7 @@ function IndexPage() {
         </section>
 
         {/* 5. INSIGHTS */}
-        <section
-          id="insights"
-          className="bg-[#FFFDF9] py-24 md:py-32 border-y border-[#CDBFB2]"
-        >
+        <section id="insights" className="bg-[#FFFDF9] py-24 md:py-32 border-y border-[#CDBFB2]">
           <div className="max-w-[1240px] mx-auto px-6 sm:px-10">
             {/* Header + Right link */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
@@ -368,7 +352,7 @@ function IndexPage() {
                 </h2>
               </div>
               <button
-                onClick={() => setSelectedArticle(ARTICLES[0])}
+                onClick={() => setSelectedArticle(ARTICLES[0] ?? null)}
                 className="editorial-link font-medium text-[16px] self-start md:self-end cursor-pointer"
               >
                 All insights
@@ -423,15 +407,14 @@ function IndexPage() {
               {/* Right Column */}
               <div className="lg:col-span-6 space-y-6 lg:pt-8 text-[17px] sm:text-[18px] text-[#D9CFC5] leading-[1.65]">
                 <p>
-                  I work alongside ADP's Directors and team to help clients source
-                  and acquire rare natural coloured diamonds, with a focus on
-                  Argyle pinks.
+                  I work alongside ADP's Directors and team to help clients source and acquire rare
+                  natural coloured diamonds, with a focus on Argyle pinks.
                 </p>
 
                 <p>
-                  Every stone we offer is independently graded by the Diamond
-                  Certification Laboratory of Australia (DCLA), and clients can
-                  choose secure, insured storage with Guardian Vaults.
+                  Every stone we offer is independently graded by the Diamond Certification
+                  Laboratory of Australia (DCLA), and clients can choose secure, insured storage
+                  with Guardian Vaults.
                 </p>
 
                 <div className="pt-4">
@@ -462,8 +445,8 @@ function IndexPage() {
                 </h2>
 
                 <p className="text-[18px] text-[#4A433D] leading-[1.65]">
-                  Curious about pink diamonds, or weighing up a purchase? Send
-                  me a note and I'll come back to you personally.
+                  Curious about pink diamonds, or weighing up a purchase? Send me a note and I'll
+                  come back to you personally.
                 </p>
 
                 <div className="pt-4 space-y-2 border-t border-[#CDBFB2] text-[16px] sm:text-[17px] text-[#1F1B18]">
@@ -475,16 +458,11 @@ function IndexPage() {
                       [daniel@email]
                     </a>{" "}
                     ·{" "}
-                    <a
-                      href="tel:+61292386800"
-                      className="hover:text-[#9A4A5E] transition-colors"
-                    >
+                    <a href="tel:+61292386800" className="hover:text-[#9A4A5E] transition-colors">
                       [phone]
                     </a>
                   </div>
-                  <div className="text-[#6B625A]">
-                    Castlereagh Street, Sydney NSW
-                  </div>
+                  <div className="text-[#6B625A]">Castlereagh Street, Sydney NSW</div>
                 </div>
               </div>
 
@@ -500,8 +478,8 @@ function IndexPage() {
                         Message received
                       </h3>
                       <p className="text-[17px] text-[#4A433D] max-w-md mx-auto leading-relaxed">
-                        Thank you for reaching out. I read every message personally
-                        and will be in touch shortly.
+                        Thank you for reaching out. I read every message personally and will be in
+                        touch shortly.
                       </p>
                       <button
                         onClick={() => {
@@ -534,9 +512,7 @@ function IndexPage() {
                             type="text"
                             required
                             value={formData.name}
-                            onChange={(e) =>
-                              setFormData({ ...formData, name: e.target.value })
-                            }
+                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                             placeholder="Your full name"
                             className="w-full rounded-lg border border-[#E6DCD0] bg-white px-4 py-3 text-[16px] text-[#1F1B18] placeholder:text-[#6B625A]/60 focus:border-[#9A4A5E] focus:outline-none focus:ring-1 focus:ring-[#9A4A5E] transition-colors"
                           />
@@ -555,9 +531,7 @@ function IndexPage() {
                             type="email"
                             required
                             value={formData.email}
-                            onChange={(e) =>
-                              setFormData({ ...formData, email: e.target.value })
-                            }
+                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             placeholder="you@domain.com"
                             className="w-full rounded-lg border border-[#E6DCD0] bg-white px-4 py-3 text-[16px] text-[#1F1B18] placeholder:text-[#6B625A]/60 focus:border-[#9A4A5E] focus:outline-none focus:ring-1 focus:ring-[#9A4A5E] transition-colors"
                           />
@@ -571,18 +545,14 @@ function IndexPage() {
                           className="block text-[14px] font-medium text-[#1F1B18]"
                         >
                           Phone{" "}
-                          <span className="text-xs text-[#6B625A] font-normal">
-                            (optional)
-                          </span>
+                          <span className="text-xs text-[#6B625A] font-normal">(optional)</span>
                         </label>
                         <input
                           id="phone"
                           name="phone"
                           type="tel"
                           value={formData.phone}
-                          onChange={(e) =>
-                            setFormData({ ...formData, phone: e.target.value })
-                          }
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="+61 400 000 000"
                           className="w-full rounded-lg border border-[#E6DCD0] bg-white px-4 py-3 text-[16px] text-[#1F1B18] placeholder:text-[#6B625A]/60 focus:border-[#9A4A5E] focus:outline-none focus:ring-1 focus:ring-[#9A4A5E] transition-colors"
                         />
@@ -601,9 +571,7 @@ function IndexPage() {
                           name="message"
                           rows={4}
                           value={formData.message}
-                          onChange={(e) =>
-                            setFormData({ ...formData, message: e.target.value })
-                          }
+                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                           placeholder="Tell me what you're exploring, or what questions you have about pink diamonds..."
                           className="w-full rounded-lg border border-[#E6DCD0] bg-white px-4 py-3 text-[16px] text-[#1F1B18] placeholder:text-[#6B625A]/60 focus:border-[#9A4A5E] focus:outline-none focus:ring-1 focus:ring-[#9A4A5E] transition-colors resize-y"
                         />
@@ -620,8 +588,8 @@ function IndexPage() {
                       </div>
 
                       <div className="text-[12px] text-[#6B625A]">
-                        Your details are kept strictly confidential and used only to
-                        reply to your inquiry. Tagged for direct personal review.
+                        Your details are kept strictly confidential and used only to reply to your
+                        inquiry. Tagged for direct personal review.
                       </div>
                     </form>
                   )}
@@ -671,8 +639,8 @@ function IndexPage() {
           </div>
 
           <div className="text-[13px] text-[#6B625A] max-w-3xl leading-relaxed">
-            General information only, not financial, investment or legal advice.
-            [Leave space for final disclaimer approved by ADP directors.]
+            General information only, not financial, investment or legal advice. [Leave space for
+            final disclaimer approved by ADP directors.]
           </div>
 
           <div className="pt-4 border-t border-[#E6DCD0] flex flex-col sm:flex-row sm:items-center justify-between text-[13px] text-[#6B625A] gap-4">

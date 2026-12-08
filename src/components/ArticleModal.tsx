@@ -27,9 +27,7 @@ export function ArticleModal({ article, isOpen, onClose }: ArticleModalProps) {
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-2xl bg-[#FFFDF9] border-[#CDBFB2] p-8 sm:p-10 max-h-[90vh] overflow-y-auto">
         <DialogHeader className="text-left space-y-3">
-          <span className="eyebrow-label text-xs tracking-[0.2em]">
-            {article.category}
-          </span>
+          <span className="eyebrow-label text-xs tracking-[0.2em]">{article.category}</span>
           <DialogTitle className="font-serif text-3xl sm:text-4xl text-[#1F1B18] font-medium leading-[1.1]">
             {article.title}
           </DialogTitle>

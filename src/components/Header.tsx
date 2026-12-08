@@ -93,10 +93,7 @@ export function Header() {
             My role at ADP
           </button>
           <div className="pt-2">
-            <button
-              onClick={() => scrollTo("contact")}
-              className="btn-pill-primary w-full py-3"
-            >
+            <button onClick={() => scrollTo("contact")} className="btn-pill-primary w-full py-3">
               Get in touch
             </button>
           </div>
