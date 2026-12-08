@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { ArticleModal, type ArticleData } from "@/components/ArticleModal";
 
 const HERO_PORTRAIT_URL =
-  "https://vibe.filesafe.space/1796692289844880627/assets/658b8a92-585e-4ea3-9016-a6e056497cef.png";
+  "https://files.leadconnectorhq.com/file/6b03a2368b5100b36a9578b0/daniel2.webp";
 const ARCHIVAL_PHOTO_URL =
   "https://vibe.filesafe.space/1796692289844880627/assets/1402d8ca-9f02-46a0-98d2-f24033824010.png";
 const INSIGHT_1_URL =
