@@ -179,7 +179,7 @@ const outsideFrame: CSSProperties = {
 function Shimmer({
   delay = 0,
   width = "13%",
-  alpha = 0.45,
+  alpha = 0.2,
 }: {
   delay?: number;
   width?: string;
