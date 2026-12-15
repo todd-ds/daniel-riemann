@@ -304,15 +304,17 @@ function IndexPage() {
               </div>
             </div>
             <div className="relative ml-auto flex min-w-0 max-w-[680px] flex-[1_1_520px] items-end">
-              <TraceFrame
-                fill="#fbf6f8"
-                style={{ left: "16%", top: "14%", width: "80%", height: "86%" }}
-              />
-              <img
-                src={IMG.heroCutout}
-                alt="Daniel Riemann in a navy jacket and white shirt"
-                className="relative block aspect-[1743/1800] h-auto w-full object-cover mix-blend-multiply"
-              />
+              <div className="relative mb-10 w-full">
+                <TraceFrame
+                  fill="#fbf6f8"
+                  style={{ left: "16%", top: "14%", width: "84%", height: "86%" }}
+                />
+                <img
+                  src={IMG.heroCutout}
+                  alt="Daniel Riemann in a navy jacket and white shirt"
+                  className="relative block aspect-[1743/1800] h-auto w-full object-cover mix-blend-multiply"
+                />
+              </div>
             </div>
           </div>
         </section>
