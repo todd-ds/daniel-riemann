@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
 
+import { ParallaxBackdrop } from "@/components/ParallaxBackdrop";
+
 // Images live in /public/images (served from the site root).
 const IMG = {
   heroCutout: "/images/daniel-cutout.jpg",
@@ -433,11 +435,7 @@ function IndexPage() {
           aria-label="Argyle pink diamonds are finite"
           className="relative isolate overflow-hidden border-t border-[#ebebeb] bg-[#fbf6f8]"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-10"
-            style={{ backgroundImage: `url(${IMG.argyleBackdrop})` }}
-          />
+          <ParallaxBackdrop src={IMG.argyleBackdrop} opacity={0.1} />
           <div
             className={`${container} relative flex flex-col items-center gap-12 py-[clamp(72px,9vw,120px)] text-center`}
           >
