@@ -364,31 +364,39 @@ function IndexPage() {
                 </ul>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="flex flex-col items-center gap-12 pt-[clamp(16px,3vw,40px)] text-center">
-              <div className="h-16 w-px bg-[#c8c9cc]" />
-              <p
-                className="dr-display m-0 max-w-[900px] text-[clamp(26px,2.8vw,38px)] font-light leading-[1.4]"
-                style={{ color: NAVY }}
-              >
-                With the cessation of mining and closure of the Argyle Mine in November 2020, the
-                Pink Diamonds from Argyle are now <Accent>finite</Accent>.
-              </p>
-              <a
-                href="https://www.diamondportfolio.com.au/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${buttonBase} border border-[#2d3b60] text-[#2d3b60] hover:bg-[#2d3b60] hover:text-white`}
-              >
-                <span>Visit Australian Diamond Portfolio</span>
-                <ExternalArrow />
-              </a>
-            </div>
+        {/* Argyle is finite */}
+        <section
+          aria-label="Argyle pink diamonds are finite"
+          className="border-t border-[#ebebeb] bg-[#fbf6f8]"
+        >
+          <div
+            className={`${container} flex flex-col items-center gap-12 py-[clamp(72px,9vw,120px)] text-center`}
+          >
+            <div className="h-16 w-px bg-[#c8c9cc]" />
+            <p
+              className="dr-display m-0 max-w-[900px] text-[clamp(26px,2.8vw,38px)] font-light leading-[1.4]"
+              style={{ color: NAVY }}
+            >
+              With the cessation of mining and closure of the Argyle Mine in November 2020, the Pink
+              Diamonds from Argyle are now <Accent>finite</Accent>.
+            </p>
+            <a
+              href="https://www.diamondportfolio.com.au/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${buttonBase} border border-[#2d3b60] text-[#2d3b60] hover:bg-[#2d3b60] hover:text-white`}
+            >
+              <span>Visit Australian Diamond Portfolio</span>
+              <ExternalArrow />
+            </a>
           </div>
         </section>
 
         {/* At a glance */}
-        <section aria-label="At a glance" className="border-y border-[#ebebeb]">
+        <section aria-label="At a glance" className="border-b border-[#ebebeb]">
           <div className={`${container} grid grid-cols-1 sm:grid-cols-3`}>
             <Stat value="400+" label="Investors served" />
             <Stat value="2013" label="ADP established" divider />
