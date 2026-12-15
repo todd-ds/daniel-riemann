@@ -8,6 +8,8 @@ const IMG = {
   danielFull: "/images/daniel-full.jpg",
   danielOutdoor: "/images/daniel-outdoor.jpg",
   redRadiant: "/images/red-radiant.jpg",
+  argyleBackdrop:
+    "https://files.leadconnectorhq.com/file/6b20ccad924ea573a0e120bc/photo-2026-06-26-13-58-05.jpeg",
 };
 
 const ACCENT = "#c23a6c";
@@ -429,10 +431,15 @@ function IndexPage() {
         {/* Argyle is finite */}
         <section
           aria-label="Argyle pink diamonds are finite"
-          className="border-t border-[#ebebeb] bg-[#fbf6f8]"
+          className="relative isolate overflow-hidden border-t border-[#ebebeb] bg-[#fbf6f8]"
         >
           <div
-            className={`${container} flex flex-col items-center gap-12 py-[clamp(72px,9vw,120px)] text-center`}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-10"
+            style={{ backgroundImage: `url(${IMG.argyleBackdrop})` }}
+          />
+          <div
+            className={`${container} relative flex flex-col items-center gap-12 py-[clamp(72px,9vw,120px)] text-center`}
           >
             <div className="h-16 w-px bg-[#c8c9cc]" />
             <p
