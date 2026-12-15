@@ -106,11 +106,35 @@ function TraceFrame({
   style,
   fill = "none",
   delay = 0,
+  variant = "trace",
 }: {
   style: CSSProperties;
   fill?: string;
   delay?: number;
+  /** "trace" = pink dash travelling clockwise; "glow" = whole hairline fades to rose and back. */
+  variant?: "trace" | "glow";
 }) {
+  if (variant === "glow") {
+    return (
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute overflow-visible"
+        style={style}
+      >
+        <rect
+          className="dr-glow"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          fill={fill}
+          strokeWidth="1"
+          style={{ animationDelay: `${delay}s` }}
+        />
+      </svg>
+    );
+  }
+
   return (
     <svg aria-hidden="true" className="pointer-events-none absolute overflow-visible" style={style}>
       <rect
@@ -175,17 +199,21 @@ function FramedImage({
   alt,
   delay,
   shimmerDelay = 0,
+  shimmer = true,
+  frameVariant = "trace",
   objectPosition = "50% 50%",
 }: {
   src: string;
   alt: string;
   delay: number;
   shimmerDelay?: number;
+  shimmer?: boolean;
+  frameVariant?: "trace" | "glow";
   objectPosition?: string;
 }) {
   return (
     <div className="relative">
-      <TraceFrame style={outsideFrame} delay={delay} />
+      <TraceFrame style={outsideFrame} delay={delay} variant={frameVariant} />
       <div className="relative overflow-hidden">
         <img
           src={src}
@@ -194,7 +222,7 @@ function FramedImage({
           className="relative block aspect-[4/5] w-full object-cover"
           style={{ objectPosition }}
         />
-        <Shimmer delay={shimmerDelay} />
+        {shimmer ? <Shimmer delay={shimmerDelay} /> : null}
       </div>
     </div>
   );
@@ -541,8 +569,9 @@ function IndexPage() {
                 <FramedImage
                   src={IMG.danielOutdoor}
                   alt="Daniel Riemann in a light blue blazer on a garden terrace"
-                  delay={-7.5}
-                  shimmerDelay={3.2}
+                  delay={-2}
+                  shimmer={false}
+                  frameVariant="glow"
                   objectPosition="50% 30%"
                 />
               </div>

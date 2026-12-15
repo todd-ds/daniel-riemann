@@ -241,8 +241,21 @@
     transform: scale(1) rotate(45deg);
   }
 }
+@keyframes dr-glow {
+  0%,
+  100% {
+    stroke: var(--border-subtle);
+  }
+  50% {
+    stroke: var(--rose);
+  }
+}
 .dr-trace {
   animation: dr-trace 10s linear infinite;
+}
+.dr-glow {
+  stroke: var(--border-subtle);
+  animation: dr-glow 7s ease-in-out infinite;
 }
 .dr-sweep {
   animation: dr-sweep 7s ease-in-out infinite;
@@ -256,6 +269,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .dr-trace,
+  .dr-glow,
   .dr-sweep,
   .dr-drift,
   .dr-twinkle {
