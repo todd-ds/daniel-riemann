@@ -213,13 +213,13 @@
     stroke-dashoffset: -100;
   }
 }
-/* Travels fully across the frame (left edge -20% → 100%), then holds for the
-   last ~5s of the 11s cycle before restarting. */
+/* Travels fully across the frame (left edge -20% → 100%) in the first 2.5s of a
+   7.5s cycle, then holds for 5s before restarting. */
 @keyframes dr-sweep {
   0% {
     left: -20%;
   }
-  54.55% {
+  33.33% {
     left: 100%;
   }
   100% {
@@ -262,7 +262,7 @@
   animation: dr-glow 7s ease-in-out infinite;
 }
 .dr-sweep {
-  animation: dr-sweep 11s linear infinite;
+  animation: dr-sweep 7.5s linear infinite;
   animation-fill-mode: backwards;
 }
 .dr-drift {
