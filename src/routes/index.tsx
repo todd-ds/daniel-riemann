@@ -147,27 +147,55 @@ const outsideFrame: CSSProperties = {
   height: "calc(100% + 32px)",
 };
 
+/** A soft band of light that travels left to right across an image. */
+function Shimmer({
+  delay = 0,
+  width = "13%",
+  alpha = 0.45,
+}: {
+  delay?: number;
+  width?: string;
+  alpha?: number;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="dr-sweep pointer-events-none absolute -bottom-[10%] -top-[10%] left-0 mix-blend-screen"
+      style={{
+        width,
+        background: `linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,${alpha}) 50%, rgba(255,255,255,0) 100%)`,
+        animationDelay: `${delay}s`,
+      }}
+    />
+  );
+}
+
 function FramedImage({
   src,
   alt,
   delay,
+  shimmerDelay = 0,
   objectPosition = "50% 50%",
 }: {
   src: string;
   alt: string;
   delay: number;
+  shimmerDelay?: number;
   objectPosition?: string;
 }) {
   return (
     <div className="relative">
       <TraceFrame style={outsideFrame} delay={delay} />
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        className="relative block aspect-[4/5] w-full object-cover"
-        style={{ objectPosition }}
-      />
+      <div className="relative overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className="relative block aspect-[4/5] w-full object-cover"
+          style={{ objectPosition }}
+        />
+        <Shimmer delay={shimmerDelay} />
+      </div>
     </div>
   );
 }
@@ -427,6 +455,7 @@ function IndexPage() {
                   src={IMG.danielFull}
                   alt="Daniel Riemann standing beside a blue parrot artwork"
                   delay={-5}
+                  shimmerDelay={1.6}
                   objectPosition="50% 40%"
                 />
               </div>
@@ -513,6 +542,7 @@ function IndexPage() {
                   src={IMG.danielOutdoor}
                   alt="Daniel Riemann in a light blue blazer on a garden terrace"
                   delay={-7.5}
+                  shimmerDelay={3.2}
                   objectPosition="50% 30%"
                 />
               </div>
@@ -528,14 +558,7 @@ function IndexPage() {
                     loading="lazy"
                     className="dr-drift block h-full w-full object-cover"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="dr-sweep pointer-events-none absolute -bottom-[10%] -top-[10%] left-0 w-[22%] mix-blend-screen"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%)",
-                    }}
-                  />
+                  <Shimmer width="22%" alpha={0.16} />
                   <Sparkle left="44%" top="26%" size={22} delay={0} />
                   <Sparkle left="57.5%" top="33%" size={16} delay={1.2} />
                   <Sparkle left="47%" top="64%" size={14} delay={2.3} />
