@@ -214,11 +214,10 @@
   }
 }
 @keyframes dr-sweep {
-  0% {
+  from {
     transform: translateX(-150%) skewX(-20deg);
   }
-  55%,
-  100% {
+  to {
     transform: translateX(450%) skewX(-20deg);
   }
 }
@@ -258,7 +257,7 @@
   animation: dr-glow 7s ease-in-out infinite;
 }
 .dr-sweep {
-  animation: dr-sweep 7s ease-in-out infinite;
+  animation: dr-sweep 6s linear infinite;
 }
 .dr-drift {
   animation: dr-drift 16s ease-in-out infinite alternate;

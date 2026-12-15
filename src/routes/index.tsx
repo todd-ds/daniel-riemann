@@ -200,6 +200,7 @@ function FramedImage({
   delay,
   shimmerDelay = 0,
   shimmer = true,
+  frame = true,
   frameVariant = "trace",
   objectPosition = "50% 50%",
 }: {
@@ -208,12 +209,13 @@ function FramedImage({
   delay: number;
   shimmerDelay?: number;
   shimmer?: boolean;
+  frame?: boolean;
   frameVariant?: "trace" | "glow";
   objectPosition?: string;
 }) {
   return (
     <div className="relative">
-      <TraceFrame style={outsideFrame} delay={delay} variant={frameVariant} />
+      {frame ? <TraceFrame style={outsideFrame} delay={delay} variant={frameVariant} /> : null}
       <div className="relative overflow-hidden">
         <img
           src={src}
@@ -394,6 +396,7 @@ function IndexPage() {
                   src={IMG.gemsRow}
                   alt="A row of Argyle pink and blue diamonds in pear, oval, heart, round, radiant and princess cuts"
                   delay={-2.5}
+                  frame={false}
                 />
               </div>
               <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-6 text-[17px] leading-[1.8] text-[#4a5163]">
