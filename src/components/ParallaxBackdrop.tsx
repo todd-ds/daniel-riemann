@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 export function ParallaxBackdrop({
   src,
   opacity = 0.1,
-  strength = 44,
+  strength = 90,
 }: {
   src: string;
   opacity?: number;
@@ -32,7 +32,7 @@ export function ParallaxBackdrop({
       // -1 when the band is just below the fold, +1 once it has passed the top.
       const raw = (vh / 2 - (rect.top + rect.height / 2)) / (vh / 2 + rect.height / 2);
       const progress = Math.max(-1, Math.min(1, raw));
-      layer.style.transform = `translate3d(0, ${(progress * strength).toFixed(2)}px, 0)`;
+      layer.style.transform = `translate3d(0, ${(progress * strength).toFixed(2)}px, 0) scale(1.06)`;
     };
 
     const onScroll = () => {
@@ -58,7 +58,7 @@ export function ParallaxBackdrop({
     >
       <div
         ref={layerRef}
-        className="absolute -top-[18%] -bottom-[18%] left-0 right-0 bg-cover bg-center"
+        className="absolute -top-[30%] -bottom-[30%] left-0 right-0 bg-cover bg-center"
         style={{
           backgroundImage: `url(${src})`,
           opacity,
