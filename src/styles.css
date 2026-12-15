@@ -202,3 +202,63 @@
 .editorial-link:hover {
   color: var(--rose-hover);
 }
+
+/* ---------- Homepage: display type and animated frames ---------- */
+.dr-display {
+  font-family: classico-urw, Optima, "Tenor Sans", Candara, "Segoe UI", sans-serif;
+}
+
+@keyframes dr-trace {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes dr-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translateX(450%) skewX(-20deg);
+  }
+}
+@keyframes dr-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+@keyframes dr-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+.dr-trace {
+  animation: dr-trace 10s linear infinite;
+}
+.dr-sweep {
+  animation: dr-sweep 7s ease-in-out infinite;
+}
+.dr-drift {
+  animation: dr-drift 16s ease-in-out infinite alternate;
+}
+.dr-twinkle {
+  opacity: 0;
+  animation: dr-twinkle 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-trace,
+  .dr-sweep,
+  .dr-drift,
+  .dr-twinkle {
+    animation: none !important;
+  }
+}

@@ -1,661 +1,589 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { toast } from "sonner";
-import { Header } from "@/components/Header";
-import { ArticleModal, type ArticleData } from "@/components/ArticleModal";
+import type { CSSProperties, ReactNode } from "react";
 
-const HERO_PORTRAIT_URL =
-  "https://files.leadconnectorhq.com/file/6b03a2368b5100b36a9578b0/daniel2.webp";
-const ARCHIVAL_PHOTO_URL =
-  "https://vibe.filesafe.space/1796692289844880627/assets/1402d8ca-9f02-46a0-98d2-f24033824010.png";
-const INSIGHT_1_URL =
-  "https://vibe.filesafe.space/1796692289844880627/assets/7ca6e2bb-d4f0-4591-8c2c-519b680eec98.png";
-const INSIGHT_2_URL =
-  "https://vibe.filesafe.space/1796692289844880627/assets/729ae0a1-e0d3-4a98-b13c-a0b7a81e0480.png";
-const INSIGHT_3_URL =
-  "https://vibe.filesafe.space/1796692289844880627/assets/84b15564-44e6-4030-b409-f1e6fbba32a1.png";
+// Images live in /public/images (served from the site root).
+const IMG = {
+  heroCutout: "/images/daniel-cutout.jpg",
+  gemsRow: "/images/gems-row.jpg",
+  danielFull: "/images/daniel-full.jpg",
+  danielOutdoor: "/images/daniel-outdoor.jpg",
+  redRadiant: "/images/red-radiant.jpg",
+};
+
+const ACCENT = "#c23a6c";
+const NAVY = "#2d3b60";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      {
-        title: "Daniel Riemann · Pink Diamond Specialist · Sydney",
-      },
+      { title: "Daniel Riemann · Pink Diamond Specialist" },
       {
         name: "description",
         content:
-          "Rare diamonds deserve a straight conversation. Daniel Riemann helps Australian collectors and investors find, understand and own natural Argyle pink diamonds.",
+          "Daniel Riemann, Pink Diamond Specialist. Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra, Western Australia.",
       },
-      {
-        property: "og:title",
-        content: "Daniel Riemann · Pink Diamond Specialist",
-      },
+      { property: "og:title", content: "Daniel Riemann · Pink Diamond Specialist" },
       {
         property: "og:description",
         content:
-          "Rare diamonds deserve a straight conversation. Natural pink diamonds in Sydney, Australia.",
+          "Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra, Western Australia.",
       },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: IMG.heroCutout },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: IMG.heroCutout },
+    ],
+    links: [
       {
-        property: "og:type",
-        content: "website",
-      },
-      {
-        property: "og:image",
-        content: HERO_PORTRAIT_URL,
-      },
-      {
-        name: "twitter:card",
-        content: "summary_large_image",
-      },
-      {
-        name: "twitter:image",
-        content: HERO_PORTRAIT_URL,
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Tenor+Sans&display=swap",
       },
     ],
   }),
   component: IndexPage,
 });
 
-const ARTICLES: ArticleData[] = [
-  {
-    category: "MARKET OBSERVATIONS",
-    title: "What really changed for buyers after Argyle closed",
-    summary: "My view on how the closure has shaped the conversations I have with clients.",
-    imageUrl: INSIGHT_1_URL,
-    content: [
-      "In late 2020, after nearly four decades of producing more than 90 percent of the world's natural pink diamonds, the Argyle mine in Western Australia ceased operations. What was once a finite primary source transitioned immediately into an entirely secondary market.",
-      "The most profound change hasn't simply been price appreciation—it has been the shift in buyer mentality. In the years prior to closure, buyers frequently debated whether to wait for another tender or upcoming production year.",
-      "Today, every conversation begins with the recognition that supply is fixed. When a client considers a 3P (Purplish Pink) or 4PR tender stone, they understand they are evaluating a rare artefact of Australian geological history that cannot be replaced.",
-      "My approach remains straightforward: assess the provenance, inspect the secondary hue under balanced lighting, verify the original Argyle lot number and DCLA certification, and make decisions based on intrinsic beauty and rarity rather than speculative rush.",
-    ],
-  },
-  {
-    category: "COMMON MISCONCEPTIONS",
-    title: "The misconceptions I hear most from first-time buyers",
-    summary: "The assumptions worth unpacking before you look at a single stone.",
-    imageUrl: INSIGHT_2_URL,
-    content: [
-      "One of the first misconceptions I address is the belief that carat weight dictates rarity above all else in pink diamonds. In white diamonds, a one-carat stone carries clear benchmarks; in natural pink diamonds, saturation of colour and the presence or absence of modifying undertones dominate the equation.",
-      "A 0.15-carat Fancy Intense Pink with pure, vivid Australian saturation often commands far greater rarity and desirability than a 0.50-carat faint brownish-pink stone.",
-      "Another frequent assumption is that all certified diamonds are interchangeable on paper. Two stones with identical paperwork can present completely different personalities in the hand—one showing a luminous raspberry fire, the other clouded by sub-surface graining.",
-      "Taking the time to look closely, understand grading nuances, and ask candid questions about why a stone is priced where it is forms the bedrock of every sound acquisition.",
-    ],
-  },
-  {
-    category: "BUYER GUIDANCE",
-    title: "Questions I wish more people asked before buying",
-    summary: "Certification, liquidity, time horizon and the details that matter.",
-    imageUrl: INSIGHT_3_URL,
-    content: [
-      "Over ten years in the Argyle pink diamond market, I've observed that the most satisfied collectors and investors are those who ask clear, practical questions before making their commitment.",
-      "First: what is the stone's verified custody trail? An original Argyle laser inscription, accompanied by independent DCLA grading, ensures absolute certainty in a market where provenance is paramount.",
-      "Second: what is your realistic time horizon? Rare coloured diamonds are tangible, illiquid assets. They belong in portfolios with a medium-to-long term outlook, held either in private possession or secure vaulting with Guardian Vaults.",
-      "Third: how will you exit or pass down the stone when the time arrives? Understanding secondary market mechanisms, auction options, and private treaty sales upfront gives you clarity and peace of mind from day one.",
-    ],
-  },
-];
+/* ---------- Small building blocks ---------- */
 
-const FULL_STORY_ARTICLE: ArticleData = {
-  category: "WHERE IT BEGAN",
-  title: "A weatherboard house in Dalby and a lifelong fascination",
-  summary:
-    "How childhood visits to Uncle Wally shaped my path into natural Australian pink diamonds.",
-  imageUrl: ARCHIVAL_PHOTO_URL,
-  content: [
-    "As a kid I'd visit Uncle Wally, my stepfather's uncle, out in Dalby, Queensland. In that classic sun-bleached weatherboard house, he raised eight children, and somehow turned much of his modest home into an extraordinary gemstone palace.",
-    "He spent countless hours at his own lapidary wheel—cutting, grinding, and polishing rough stones into gleaming treasures. Every window ledge, glass cabinet, and timber surface seemed to hold agates, quartz crystals, and specimens gathered from the Australian soil.",
-    "I'd never seen anything like it. The smell of wet stone, the hum of the motor, and the magic of revealing hidden colour from a seemingly plain pebble made an indelible impression on me.",
-    "That fascination never left. Today, Uncle Wally's collection is believed to be preserved at the Dalby Pioneer Park Museum. And for the past decade, that exact wonder and appreciation for earth-formed rarity has guided every pink diamond I handle in Sydney.",
-  ],
+const container = "mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-16";
+
+function Eyebrow({ children }: { children: ReactNode }) {
+  return (
+    <p className="m-0 text-[12px] font-normal uppercase tracking-[0.3em]" style={{ color: ACCENT }}>
+      {children}
+    </p>
+  );
+}
+
+function Accent({ children }: { children: ReactNode }) {
+  return (
+    <em className="italic" style={{ color: ACCENT }}>
+      {children}
+    </em>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path d="M9 5l7 7-7 7" />
+    </svg>
+  );
+}
+
+function ExternalArrow() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path d="M7 17L17 7M9 7h8v8" />
+    </svg>
+  );
+}
+
+const buttonBase =
+  "inline-flex min-h-14 items-center gap-3.5 px-8 text-[13px] font-normal uppercase tracking-[0.24em] no-underline transition-colors";
+
+/**
+ * Animated hairline frame: a fine grey border with a short pink line that
+ * travels around it. `inset` pushes the frame outside the element it wraps.
+ */
+function TraceFrame({
+  style,
+  fill = "none",
+  delay = 0,
+}: {
+  style: CSSProperties;
+  fill?: string;
+  delay?: number;
+}) {
+  return (
+    <svg aria-hidden="true" className="pointer-events-none absolute overflow-visible" style={style}>
+      <rect
+        x="0"
+        y="0"
+        width="100%"
+        height="100%"
+        pathLength={100}
+        fill={fill}
+        stroke="#e4e6ea"
+        strokeWidth="1"
+      />
+      <rect
+        className="dr-trace"
+        x="0"
+        y="0"
+        width="100%"
+        height="100%"
+        pathLength={100}
+        fill="none"
+        stroke={ACCENT}
+        strokeWidth="1.5"
+        strokeDasharray="12 88"
+        style={{ animationDelay: `${delay}s` }}
+      />
+    </svg>
+  );
+}
+
+const outsideFrame: CSSProperties = {
+  left: -16,
+  top: -16,
+  width: "calc(100% + 32px)",
+  height: "calc(100% + 32px)",
 };
 
-function IndexPage() {
-  const [selectedArticle, setSelectedArticle] = useState<ArticleData | null>(null);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim()) {
-      toast.error("Please provide both your name and email address.");
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    try {
-      // Simulate/submit form tracking submission
-      // Tag requirement: "danielriemann-website-enquiry"
-      const payload = {
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone || undefined,
-        message: formData.message,
-        tag: "danielriemann-website-enquiry",
-        source: "daniel-riemann-personal-website",
-        submittedAt: new Date().toISOString(),
-      };
-
-      console.log("Contact form submission with tag danielriemann-website-enquiry:", payload);
-
-      // Brief network pause
-      await new Promise((r) => setTimeout(r, 600));
-
-      setFormSubmitted(true);
-      toast.success("Thank you for your message. Daniel will reply personally.");
-    } catch {
-      toast.error("There was a problem sending your message. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
+function FramedImage({
+  src,
+  alt,
+  delay,
+  objectPosition = "50% 50%",
+}: {
+  src: string;
+  alt: string;
+  delay: number;
+  objectPosition?: string;
+}) {
   return (
-    <div className="min-h-screen bg-[#F5EFE6] text-[#4A433D] selection:bg-[#9A4A5E]/15 selection:text-[#1F1B18]">
-      {/* 1. HEADER */}
-      <Header />
+    <div className="relative">
+      <TraceFrame style={outsideFrame} delay={delay} />
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="relative block aspect-[4/5] w-full object-cover"
+        style={{ objectPosition }}
+      />
+    </div>
+  );
+}
+
+function Sparkle({
+  left,
+  top,
+  size,
+  delay,
+}: {
+  left: string;
+  top: string;
+  size: number;
+  delay: number;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="dr-twinkle absolute"
+      style={{ left, top, width: size, height: size, animationDelay: `${delay}s` }}
+    >
+      <path
+        d="M12 0 L13.4 10.6 L24 12 L13.4 13.4 L12 24 L10.6 13.4 L0 12 L10.6 10.6 Z"
+        fill="#ffffff"
+      />
+    </svg>
+  );
+}
+
+function ServiceRow({ n, children }: { n: string; children: ReactNode }) {
+  return (
+    <li className="flex items-baseline gap-6 border-b border-[#ebebeb] py-4">
+      <span className="min-w-6 text-[12px] tracking-[0.2em]" style={{ color: ACCENT }}>
+        {n}
+      </span>
+      <span className="dr-display text-[19px] text-[#1f2533]">{children}</span>
+    </li>
+  );
+}
+
+function Stat({ value, label, divider }: { value: string; label: string; divider?: boolean }) {
+  return (
+    <div
+      className={`flex flex-col gap-3 px-6 py-14 text-center ${divider ? "sm:border-l sm:border-[#ebebeb]" : ""}`}
+    >
+      <p className="dr-display m-0 text-[48px] leading-none" style={{ color: NAVY }}>
+        {value}
+      </p>
+      <p className="m-0 text-[12px] font-normal uppercase tracking-[0.22em] text-[#4a5163]">
+        {label}
+      </p>
+    </div>
+  );
+}
+
+const clientTypes = [
+  "Private Individuals",
+  "Mum and Dad Investors",
+  "SMSF Trustees",
+  "Corporate Entity Directors",
+  "High Net Worth Clients",
+];
+
+/* ---------- Page ---------- */
+
+function IndexPage() {
+  return (
+    <div
+      id="top"
+      className="min-h-screen bg-white font-light text-[#1f2533]"
+      style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}
+    >
+      {/* Sticky nav */}
+      <header className="sticky top-0 z-40 border-b border-[#ebebeb] bg-white/95 backdrop-blur-sm">
+        <nav
+          aria-label="Main"
+          className={`${container} flex h-[84px] items-center justify-between gap-6`}
+        >
+          <a
+            href="#top"
+            className="dr-display whitespace-nowrap text-[14px] uppercase tracking-[2px] text-[#1f2533] no-underline sm:text-[17px] sm:tracking-[0.32em]"
+          >
+            Daniel Riemann
+          </a>
+          <div className="flex items-center gap-5 sm:gap-10">
+            <a
+              href="#top"
+              aria-current="page"
+              className="border-b border-[#1f2533] py-3.5 text-[13px] uppercase tracking-[1.5px] text-[#1f2533] no-underline sm:tracking-[0.22em]"
+            >
+              Home
+            </a>
+            <a
+              href="#about"
+              className="border-b border-transparent py-3.5 text-[13px] uppercase tracking-[1.5px] text-[#4a5163] no-underline transition-colors hover:border-[#1f2533] hover:text-[#1f2533] sm:tracking-[0.22em]"
+            >
+              About
+            </a>
+          </div>
+        </nav>
+      </header>
 
       <main>
-        {/* 2. HERO SECTION */}
-        <section className="relative pt-12 md:pt-20 pb-20 md:pb-28 overflow-hidden">
-          <div className="max-w-[1240px] mx-auto px-6 sm:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              {/* Left Column */}
-              <div className="lg:col-span-7 space-y-7">
-                <div className="eyebrow-label">Argyle pink diamonds · Sydney</div>
-
-                <h1 className="font-serif text-[46px] sm:text-[62px] lg:text-[76px] font-medium text-[#1F1B18] leading-[1.05] tracking-tight">
-                  Rare diamonds deserve a <span className="italic text-[#9A4A5E]">straight</span>{" "}
-                  conversation.
-                </h1>
-
-                <p className="text-[19px] sm:text-[20px] text-[#4A433D] leading-[1.65] max-w-xl">
-                  I'm Daniel. For more than a decade I've helped Australian collectors and investors
-                  find, understand and own natural pink diamonds, from a first stone to a family
-                  portfolio.
-                </p>
-
-                <div className="pt-2 flex flex-wrap items-center gap-4">
-                  <button
-                    onClick={() => scrollToSection("where-it-began")}
-                    className="btn-pill-primary shadow-xs hover:shadow-sm"
-                  >
-                    Read my story
-                  </button>
-                  <button onClick={() => scrollToSection("contact")} className="btn-pill-secondary">
-                    Start a conversation
-                  </button>
-                </div>
+        {/* Above the fold */}
+        <section aria-labelledby="hero-title" className="border-b border-[#ebebeb]">
+          <div className={`${container} flex flex-wrap items-end gap-8`}>
+            <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 py-16 md:py-[clamp(64px,9vw,140px)]">
+              <div className="h-px w-14" style={{ background: ACCENT }} />
+              <h1
+                id="hero-title"
+                className="dr-display m-0 text-[clamp(48px,6.4vw,92px)] font-light leading-[1.02] tracking-[-0.01em] text-[#1f2533]"
+              >
+                Daniel Riemann
+              </h1>
+              <p
+                className="dr-display m-0 text-[clamp(22px,2.2vw,30px)] leading-tight"
+                style={{ color: NAVY }}
+              >
+                <Accent>Pink</Accent> Diamond Specialist
+              </p>
+              <p className="m-0 max-w-[470px] text-[19px] leading-[1.65] text-[#4a5163]">
+                Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra,
+                Western Australia.
+              </p>
+              <div className="pt-4">
+                <a
+                  href="#about"
+                  className={`${buttonBase} bg-[#2d3b60] text-white hover:bg-[#1f2533]`}
+                >
+                  About Daniel
+                  <Chevron />
+                </a>
               </div>
-
-              {/* Right Column: Portrait Frame */}
-              <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
-                <div className="relative w-full max-w-[420px]">
-                  {/* Arched top frame */}
-                  <div className="relative aspect-[4/5] w-full rounded-t-[180px] sm:rounded-t-[220px] rounded-b-[20px] overflow-hidden border border-[#CDBFB2]/60 bg-[#EDE3D8] shadow-sm">
-                    <img
-                      src={HERO_PORTRAIT_URL}
-                      alt="Daniel Riemann, Pink Diamond Specialist"
-                      className="w-full h-full object-cover object-top"
-                      loading="eager"
-                    />
-                  </div>
-
-                  {/* Floating card */}
-                  <div className="absolute -bottom-6 -left-3 sm:-bottom-8 sm:-left-6 bg-[#FFFDF9] border border-[#E6DCD0] rounded-xl p-5 sm:p-6 shadow-[0_12px_32px_rgba(31,27,24,0.08)] max-w-[260px] sm:max-w-[280px]">
-                    <div className="font-serif text-[34px] sm:text-[38px] font-medium text-[#1F1B18] leading-none">
-                      Since 2015
-                    </div>
-                    <div className="text-[13px] sm:text-[14px] text-[#6B625A] font-sans mt-1.5 leading-snug">
-                      Working in the Argyle pink diamond market
-                    </div>
-                  </div>
-                </div>
-              </div>
+            </div>
+            <div className="relative ml-auto flex min-w-0 max-w-[680px] flex-[1_1_520px] items-end">
+              <TraceFrame
+                fill="#fbf6f8"
+                style={{ left: "16%", top: "14%", width: "80%", height: "86%" }}
+              />
+              <img
+                src={IMG.heroCutout}
+                alt="Daniel Riemann in a navy jacket and white shirt"
+                className="relative block aspect-[1743/1800] h-auto w-full object-cover mix-blend-multiply"
+              />
             </div>
           </div>
         </section>
 
-        {/* 3. WHERE IT BEGAN */}
-        <section
-          id="where-it-began"
-          className="bg-[#EDE3D8] py-24 md:py-32 border-t border-[#CDBFB2]"
-        >
-          <div className="max-w-[1240px] mx-auto px-6 sm:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              {/* Left Column: Image */}
-              <div className="lg:col-span-5">
-                <div className="relative">
-                  <div className="aspect-[5/4] rounded-[12px] overflow-hidden border border-[#CDBFB2] bg-[#F5EFE6] shadow-xs">
-                    <img
-                      src={ARCHIVAL_PHOTO_URL}
-                      alt="Uncle Wally's collection, Dalby QLD"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="mt-3 text-xs sm:text-sm text-[#6B625A] font-sans italic">
-                    [Archival photo: Uncle Wally's gemstone collection, Dalby QLD]
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Story Text */}
-              <div className="lg:col-span-7 space-y-6">
-                <div className="eyebrow-label">Where it began</div>
-
-                <h2 className="font-serif text-[38px] sm:text-[48px] lg:text-[54px] font-medium text-[#1F1B18] leading-[1.1] tracking-tight">
-                  It started in a weatherboard house in Dalby.
-                </h2>
-
-                <p className="text-[17px] sm:text-[18px] text-[#4A433D] leading-[1.65]">
-                  As a kid I'd visit Uncle Wally, my stepfather's uncle. He raised eight children,
-                  and somehow turned much of his modest home into a gemstone palace, cutting and
-                  polishing stones on his own lapidary wheel.
-                </p>
-
-                <p className="text-[17px] sm:text-[18px] text-[#4A433D] leading-[1.65]">
-                  I'd never seen anything like it. That fascination never left, and today his
-                  collection is believed to be preserved at the Dalby Pioneer Park Museum.
-                </p>
-
-                <div className="pt-2">
-                  <button
-                    onClick={() => setSelectedArticle(FULL_STORY_ARTICLE)}
-                    className="editorial-link font-medium text-[16px] cursor-pointer"
-                  >
-                    Read the full story
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. HOW I WORK */}
-        <section className="py-24 md:py-32 bg-[#F5EFE6]">
-          <div className="max-w-[1240px] mx-auto px-6 sm:px-10">
-            <div className="space-y-4 mb-16 md:mb-20">
-              <div className="eyebrow-label">How I work</div>
-              <h2 className="font-serif text-[38px] sm:text-[48px] lg:text-[54px] font-medium text-[#1F1B18] leading-[1.1] tracking-tight">
-                Every stone is different. So is every client.
+        {/* 2nd fold: ADP */}
+        <section aria-labelledby="adp-title" className="py-[clamp(96px,12vw,180px)]">
+          <div className={`${container} flex flex-col gap-[clamp(64px,8vw,112px)]`}>
+            <div className="flex flex-col items-center gap-7 text-center">
+              <Eyebrow>The Brokerage</Eyebrow>
+              <h2
+                id="adp-title"
+                className="dr-display m-0 max-w-[860px] text-[clamp(32px,3.8vw,50px)] font-light leading-[1.18] text-[#1f2533]"
+              >
+                Working For and On Behalf of Australian Diamond Portfolio
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
-              {/* Column 01 */}
-              <div className="pt-6 border-t border-[#CDBFB2] space-y-4">
-                <div className="font-serif text-[32px] sm:text-[36px] font-medium text-[#9A4A5E] leading-none">
-                  01
-                </div>
-                <h3 className="font-sans text-[20px] font-semibold text-[#1F1B18] leading-snug">
-                  The same attention, at any size
-                </h3>
-                <p className="text-[16px] text-[#4A433D] leading-[1.65]">
-                  Whether it's a first diamond from $20,000 or a portfolio built over years, you get
-                  the same time, care and honesty from me.
-                </p>
+            <div className="flex flex-wrap items-center gap-[clamp(48px,7vw,104px)]">
+              <div className="min-w-0 flex-[1_1_420px]">
+                <FramedImage
+                  src={IMG.gemsRow}
+                  alt="A row of Argyle pink and blue diamonds in pear, oval, heart, round, radiant and princess cuts"
+                  delay={-2.5}
+                />
               </div>
-
-              {/* Column 02 */}
-              <div className="pt-6 border-t border-[#CDBFB2] space-y-4">
-                <div className="font-serif text-[32px] sm:text-[36px] font-medium text-[#9A4A5E] leading-none">
-                  02
-                </div>
-                <h3 className="font-sans text-[20px] font-semibold text-[#1F1B18] leading-snug">
-                  Straight answers, including the hard ones
-                </h3>
-                <p className="text-[16px] text-[#4A433D] leading-[1.65]">
-                  Rare diamonds aren't right for everyone. I'd rather explain the trade-offs clearly
-                  than have you buy something you don't fully understand.
+              <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-6 text-[17px] leading-[1.8] text-[#4a5163]">
+                <p className="m-0 text-[21px] leading-[1.6] text-[#1f2533]">
+                  Daniel Riemann works for and on behalf of Australian Diamond Portfolio,
+                  Australia's specialist diamond brokerage enabling investors and collectors to
+                  capitalise on the potential gains of this unique asset class.
                 </p>
-              </div>
-
-              {/* Column 03 */}
-              <div className="pt-6 border-t border-[#CDBFB2] space-y-4">
-                <div className="font-serif text-[32px] sm:text-[36px] font-medium text-[#9A4A5E] leading-none">
-                  03
-                </div>
-                <h3 className="font-sans text-[20px] font-semibold text-[#1F1B18] leading-snug">
-                  Confidence in every purchase
-                </h3>
-                <p className="text-[16px] text-[#4A433D] leading-[1.65]">
-                  Working with some of the rarest gemstones on earth comes with a responsibility to
-                  get the details right, every time.
+                <p className="m-0">
+                  Established in 2013, Australian Diamond Portfolio has focused on Rare Coloured
+                  Diamonds, particularly Pink Diamonds from the Argyle Mine in Kununurra, Western
+                  Australia.
                 </p>
+                <p className="m-0">
+                  Australian Diamond Portfolio, alongside its trusted partners, assists investors
+                  with market education, sourcing, acquisition, verification and valuations, and
+                  storage.
+                </p>
+                <ul className="m-0 mt-4 list-none border-t border-[#ebebeb] p-0">
+                  <ServiceRow n="01">Market Education</ServiceRow>
+                  <ServiceRow n="02">Sourcing and Acquisition</ServiceRow>
+                  <ServiceRow n="03">Verification and Valuations</ServiceRow>
+                  <ServiceRow n="04">Storage</ServiceRow>
+                </ul>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* 5. INSIGHTS */}
-        <section id="insights" className="bg-[#FFFDF9] py-24 md:py-32 border-y border-[#CDBFB2]">
-          <div className="max-w-[1240px] mx-auto px-6 sm:px-10">
-            {/* Header + Right link */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-16">
-              <div className="space-y-4 max-w-2xl">
-                <div className="eyebrow-label">Insights</div>
-                <h2 className="font-serif text-[38px] sm:text-[48px] lg:text-[54px] font-medium text-[#1F1B18] leading-[1.1] tracking-tight">
-                  Notes from a decade of conversations with buyers
-                </h2>
-              </div>
-              <button
-                onClick={() => setSelectedArticle(ARTICLES[0] ?? null)}
-                className="editorial-link font-medium text-[16px] self-start md:self-end cursor-pointer"
+            <div className="flex flex-col items-center gap-12 pt-[clamp(16px,3vw,40px)] text-center">
+              <div className="h-16 w-px bg-[#c8c9cc]" />
+              <p
+                className="dr-display m-0 max-w-[900px] text-[clamp(26px,2.8vw,38px)] font-light leading-[1.4]"
+                style={{ color: NAVY }}
               >
-                All insights
-              </button>
+                With the cessation of mining and closure of the Argyle Mine in November 2020, the
+                Pink Diamonds from Argyle are now <Accent>finite</Accent>.
+              </p>
+              <a
+                href="https://www.diamondportfolio.com.au/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${buttonBase} border border-[#2d3b60] text-[#2d3b60] hover:bg-[#2d3b60] hover:text-white`}
+              >
+                <span>Visit Australian Diamond Portfolio</span>
+                <ExternalArrow />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* At a glance */}
+        <section aria-label="At a glance" className="border-y border-[#ebebeb]">
+          <div className={`${container} grid grid-cols-1 sm:grid-cols-3`}>
+            <Stat value="400+" label="Investors served" />
+            <Stat value="2013" label="ADP established" divider />
+            <Stat value="2020" label="Argyle Mine closed" divider />
+          </div>
+        </section>
+
+        {/* 3rd fold: Commitment */}
+        <section
+          id="about"
+          aria-labelledby="commitment-title"
+          className="scroll-mt-[84px] pt-[clamp(96px,12vw,180px)] pb-[clamp(72px,8vw,120px)]"
+        >
+          <div className={`${container} flex flex-col gap-[clamp(64px,8vw,112px)]`}>
+            <div className="flex flex-col items-center gap-7 text-center">
+              <Eyebrow>Commitment</Eyebrow>
+              <h2
+                id="commitment-title"
+                className="dr-display m-0 max-w-[860px] text-[clamp(32px,3.8vw,50px)] font-light leading-[1.18] text-[#1f2533]"
+              >
+                Daniel Riemann's <Accent>Commitment</Accent> to His Clients
+              </h2>
             </div>
 
-            {/* Three Article Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-              {ARTICLES.map((article, idx) => (
-                <div
-                  key={idx}
-                  onClick={() => setSelectedArticle(article)}
-                  className="group cursor-pointer flex flex-col space-y-4 transition-transform duration-200 hover:-translate-y-1"
+            <div className="flex flex-wrap items-start gap-[clamp(48px,7vw,104px)]">
+              <div className="min-w-0 flex-[1_1_400px]">
+                <FramedImage
+                  src={IMG.danielFull}
+                  alt="Daniel Riemann standing beside a blue parrot artwork"
+                  delay={-5}
+                  objectPosition="50% 40%"
+                />
+              </div>
+              <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7 text-[17px] leading-[1.8] text-[#4a5163]">
+                <p className="m-0 text-[21px] leading-[1.6] text-[#1f2533]">
+                  Daniel works with Private Individuals, Mum and Dad Investors, SMSF Trustees,
+                  Corporate Entity Directors, and High Net Worth Clients.
+                </p>
+                <ul
+                  className="m-0 flex list-none flex-wrap gap-2.5 p-0"
+                  aria-label="Clients Daniel works with"
                 >
-                  <div className="aspect-[3/2] rounded-[12px] overflow-hidden border border-[#E6DCD0] bg-[#EDE3D8]">
-                    <img
-                      src={article.imageUrl}
-                      alt={article.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
-                    />
-                  </div>
-
-                  <div className="text-[12px] font-sans font-semibold tracking-[0.18em] text-[#6B625A] uppercase">
-                    {article.category}
-                  </div>
-
-                  <h3 className="font-serif text-[26px] sm:text-[30px] font-medium text-[#1F1B18] leading-[1.15] group-hover:text-[#9A4A5E] transition-colors">
-                    {article.title}
-                  </h3>
-
-                  <p className="text-[15px] sm:text-[16px] text-[#4A433D] leading-[1.6]">
-                    {article.summary}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 6. MY ROLE AT ADP */}
-        <section id="my-role-at-adp" className="bg-[#2A2421] text-[#D9CFC5] py-24 md:py-32">
-          <div className="max-w-[1240px] mx-auto px-6 sm:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-              {/* Left Column */}
-              <div className="lg:col-span-6 space-y-5">
-                <div className="eyebrow-label-charcoal">My role at ADP</div>
-                <h2 className="font-serif text-[40px] sm:text-[50px] lg:text-[58px] font-medium text-[#F5EFE6] leading-[1.1] tracking-tight">
-                  Proudly part of Australian Diamond Portfolio since 2015.
-                </h2>
-              </div>
-
-              {/* Right Column */}
-              <div className="lg:col-span-6 space-y-6 lg:pt-8 text-[17px] sm:text-[18px] text-[#D9CFC5] leading-[1.65]">
-                <p>
-                  I work alongside ADP's Directors and team to help clients source and acquire rare
-                  natural coloured diamonds, with a focus on Argyle pinks.
+                  {clientTypes.map((c) => (
+                    <li
+                      key={c}
+                      className="border border-[#e4e6ea] px-[18px] py-2.5 text-[13px] tracking-[0.06em]"
+                      style={{ color: NAVY }}
+                    >
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+                <p className="m-0">
+                  Over the better part of a decade and working with over 400 investors, he has
+                  dedicated himself to becoming a person of value to his clients by providing
+                  transparent, relevant, and up-to-date information.
                 </p>
-
-                <p>
-                  Every stone we offer is independently graded by the Diamond Certification
-                  Laboratory of Australia (DCLA), and clients can choose secure, insured storage
-                  with Guardian Vaults.
+                <p className="m-0">
+                  He holds the De Beers Diamond Foundation Course Certificate and has spent
+                  countless hours reviewing individual diamonds, working alongside Gemologists and
+                  Executive Director of Australian Diamond Portfolio, Anna Cisecki, to recommend
+                  extraordinary certified Australian Pink Diamonds.
                 </p>
-
-                <div className="pt-4">
-                  <a
-                    href="https://www.diamondportfolio.com.au/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-full bg-[#F5EFE6] text-[#1F1B18] px-7 py-3.5 text-[15px] font-medium hover:bg-white transition-colors shadow-xs"
+                <div className="flex items-center gap-[18px] border-y border-[#ebebeb] py-[22px]">
+                  <svg
+                    aria-hidden="true"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke={ACCENT}
+                    strokeWidth="1.2"
                   >
-                    Visit Australian Diamond Portfolio
-                  </a>
+                    <path d="M6 12l5-6h10l5 6-10 14z" />
+                    <path d="M6 12h20M11 6l5 20M21 6l-5 20M11 6l-1 6M21 6l1 6" />
+                  </svg>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-[11px] font-normal uppercase tracking-[0.24em] text-[#4a5163]">
+                      Accreditation
+                    </span>
+                    <span className="dr-display text-[19px] text-[#1f2533]">
+                      De Beers Diamond Foundation Course Certificate
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 7. CONTACT SECTION */}
-        <section id="contact" className="py-24 md:py-32 bg-[#F5EFE6]">
-          <div className="max-w-[1240px] mx-auto px-6 sm:px-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-              {/* Left Column */}
-              <div className="lg:col-span-5 space-y-6">
-                <div className="eyebrow-label">Get in touch</div>
-
-                <h2 className="font-serif text-[40px] sm:text-[52px] font-medium text-[#1F1B18] leading-[1.1] tracking-tight">
-                  Questions are where it starts.
-                </h2>
-
-                <p className="text-[18px] text-[#4A433D] leading-[1.65]">
-                  Curious about pink diamonds, or weighing up a purchase? Send me a note and I'll
-                  come back to you personally.
+        {/* 4th fold: Portfolio */}
+        <section
+          aria-label="Building a portfolio"
+          className="pt-[clamp(48px,6vw,80px)] pb-[clamp(96px,12vw,180px)]"
+        >
+          <div className={`${container} flex flex-col gap-[clamp(80px,10vw,140px)]`}>
+            <div className="flex flex-wrap-reverse items-center gap-[clamp(48px,7vw,104px)]">
+              <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7 text-[17px] leading-[1.8] text-[#4a5163]">
+                <Eyebrow>Every Portfolio, Considered</Eyebrow>
+                <p className="m-0 text-[21px] leading-[1.6] text-[#1f2533]">
+                  Daniel has served investors who acquired larger multi-million dollar portfolios,
+                  through to those looking to acquire one or two beautiful investment-quality
+                  diamonds, either as part of their own investment portfolio or as something
+                  inherently special to pass on to future generations.
                 </p>
+                <p className="m-0">
+                  Whilst recognising that the Pink Diamonds from the Argyle Mine are among Mother
+                  Nature's most beautiful creations, Daniel understands the importance of working
+                  with each client to build a portfolio suited to their unique circumstances.
+                </p>
+              </div>
+              <div className="min-w-0 flex-[1_1_400px]">
+                <FramedImage
+                  src={IMG.danielOutdoor}
+                  alt="Daniel Riemann in a light blue blazer on a garden terrace"
+                  delay={-7.5}
+                  objectPosition="50% 30%"
+                />
+              </div>
+            </div>
 
-                <div className="pt-4 space-y-2 border-t border-[#CDBFB2] text-[16px] sm:text-[17px] text-[#1F1B18]">
-                  <div className="font-medium text-[#1F1B18]">
-                    <a
-                      href="mailto:daniel@diamondportfolio.com.au"
-                      className="hover:text-[#9A4A5E] transition-colors"
-                    >
-                      [daniel@email]
-                    </a>{" "}
-                    ·{" "}
-                    <a href="tel:+61292386800" className="hover:text-[#9A4A5E] transition-colors">
-                      [phone]
-                    </a>
-                  </div>
-                  <div className="text-[#6B625A]">Castlereagh Street, Sydney NSW</div>
+            <div className="flex flex-col items-center gap-14 text-center">
+              <div className="relative w-full">
+                <TraceFrame style={outsideFrame} delay={-1.2} />
+                <div className="relative aspect-[16/7] w-full overflow-hidden bg-[#0d0d10]">
+                  <img
+                    src={IMG.redRadiant}
+                    alt="A vivid red Argyle radiant-cut diamond resting on dark sand"
+                    loading="lazy"
+                    className="dr-drift block h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="dr-sweep pointer-events-none absolute -bottom-[10%] -top-[10%] left-0 w-[22%] mix-blend-screen"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%)",
+                    }}
+                  />
+                  <Sparkle left="44%" top="26%" size={22} delay={0} />
+                  <Sparkle left="57.5%" top="33%" size={16} delay={1.2} />
+                  <Sparkle left="47%" top="64%" size={14} delay={2.3} />
+                  <Sparkle left="54%" top="20%" size={12} delay={3} />
                 </div>
               </div>
-
-              {/* Right Column: Form in #FFFDF9 Card */}
-              <div className="lg:col-span-7">
-                <div className="bg-[#FFFDF9] rounded-[16px] border border-[#E6DCD0] p-8 sm:p-10 shadow-[0_8px_30px_rgba(31,27,24,0.04)]">
-                  {formSubmitted ? (
-                    <div className="py-12 text-center space-y-4">
-                      <div className="w-12 h-12 rounded-full bg-[#EDE3D8] text-[#9A4A5E] mx-auto flex items-center justify-center font-serif text-2xl font-bold">
-                        ✓
-                      </div>
-                      <h3 className="font-serif text-[30px] font-medium text-[#1F1B18]">
-                        Message received
-                      </h3>
-                      <p className="text-[17px] text-[#4A433D] max-w-md mx-auto leading-relaxed">
-                        Thank you for reaching out. I read every message personally and will be in
-                        touch shortly.
-                      </p>
-                      <button
-                        onClick={() => {
-                          setFormSubmitted(false);
-                          setFormData({ name: "", email: "", phone: "", message: "" });
-                        }}
-                        className="btn-pill-secondary text-sm mt-4"
-                      >
-                        Send another note
-                      </button>
-                    </div>
-                  ) : (
-                    <form
-                      onSubmit={handleSubmit}
-                      className="space-y-6"
-                      data-crm-tag="danielriemann-website-enquiry"
-                    >
-                      {/* Name & Email side by side on desktop */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div className="space-y-2">
-                          <label
-                            htmlFor="name"
-                            className="block text-[14px] font-medium text-[#1F1B18]"
-                          >
-                            Name <span className="text-[#9A4A5E]">*</span>
-                          </label>
-                          <input
-                            id="name"
-                            name="name"
-                            type="text"
-                            required
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            placeholder="Your full name"
-                            className="w-full rounded-lg border border-[#E6DCD0] bg-white px-4 py-3 text-[16px] text-[#1F1B18] placeholder:text-[#6B625A]/60 focus:border-[#9A4A5E] focus:outline-none focus:ring-1 focus:ring-[#9A4A5E] transition-colors"
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <label
-                            htmlFor="email"
-                            className="block text-[14px] font-medium text-[#1F1B18]"
-                          >
-                            Email <span className="text-[#9A4A5E]">*</span>
-                          </label>
-                          <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            required
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            placeholder="you@domain.com"
-                            className="w-full rounded-lg border border-[#E6DCD0] bg-white px-4 py-3 text-[16px] text-[#1F1B18] placeholder:text-[#6B625A]/60 focus:border-[#9A4A5E] focus:outline-none focus:ring-1 focus:ring-[#9A4A5E] transition-colors"
-                          />
-                        </div>
-                      </div>
-
-                      {/* Optional phone */}
-                      <div className="space-y-2">
-                        <label
-                          htmlFor="phone"
-                          className="block text-[14px] font-medium text-[#1F1B18]"
-                        >
-                          Phone{" "}
-                          <span className="text-xs text-[#6B625A] font-normal">(optional)</span>
-                        </label>
-                        <input
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          placeholder="+61 400 000 000"
-                          className="w-full rounded-lg border border-[#E6DCD0] bg-white px-4 py-3 text-[16px] text-[#1F1B18] placeholder:text-[#6B625A]/60 focus:border-[#9A4A5E] focus:outline-none focus:ring-1 focus:ring-[#9A4A5E] transition-colors"
-                        />
-                      </div>
-
-                      {/* Multi-line message */}
-                      <div className="space-y-2">
-                        <label
-                          htmlFor="message"
-                          className="block text-[14px] font-medium text-[#1F1B18]"
-                        >
-                          How can I help?
-                        </label>
-                        <textarea
-                          id="message"
-                          name="message"
-                          rows={4}
-                          value={formData.message}
-                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          placeholder="Tell me what you're exploring, or what questions you have about pink diamonds..."
-                          className="w-full rounded-lg border border-[#E6DCD0] bg-white px-4 py-3 text-[16px] text-[#1F1B18] placeholder:text-[#6B625A]/60 focus:border-[#9A4A5E] focus:outline-none focus:ring-1 focus:ring-[#9A4A5E] transition-colors resize-y"
-                        />
-                      </div>
-
-                      <div>
-                        <button
-                          type="submit"
-                          disabled={isSubmitting}
-                          className="btn-pill-primary w-full sm:w-auto px-8 py-3.5 shadow-xs hover:shadow-sm disabled:opacity-70"
-                        >
-                          {isSubmitting ? "Sending note..." : "Send message"}
-                        </button>
-                      </div>
-
-                      <div className="text-[12px] text-[#6B625A]">
-                        Your details are kept strictly confidential and used only to reply to your
-                        inquiry. Tagged for direct personal review.
-                      </div>
-                    </form>
-                  )}
-                </div>
-              </div>
+              <div className="h-px w-14" style={{ background: ACCENT }} />
+              <p
+                className="dr-display m-0 max-w-[940px] text-[clamp(24px,2.6vw,34px)] font-light leading-[1.45]"
+                style={{ color: NAVY }}
+              >
+                By carefully selecting exceptional quality Pink Diamonds with internationally
+                recognised certification, his objective is to help his clients build a robust and
+                meaningful diamond portfolio with the potential to appreciate in value over time.
+              </p>
+              <a
+                href="#about"
+                className={`${buttonBase} bg-[#2d3b60] text-white hover:bg-[#1f2533]`}
+              >
+                About Daniel
+                <Chevron />
+              </a>
             </div>
           </div>
         </section>
       </main>
 
-      {/* 8. FOOTER */}
-      <footer className="border-t border-[#CDBFB2] bg-[#F5EFE6] py-16">
-        <div className="max-w-[1240px] mx-auto px-6 sm:px-10 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="font-serif text-[28px] sm:text-[32px] font-medium text-[#1F1B18]">
-              Daniel Riemann
+      <footer className="text-[#e4e6ea]" style={{ background: NAVY }}>
+        <div className={`${container} flex flex-col gap-8 py-16`}>
+          <div className="flex flex-wrap items-center justify-between gap-8">
+            <div className="flex flex-col gap-2">
+              <span className="dr-display text-[17px] uppercase tracking-[0.32em] text-white">
+                Daniel Riemann
+              </span>
+              <span className="text-[14px] text-[#c8c9cc]">
+                Pink Diamond Specialist, working on behalf of Australian Diamond Portfolio
+              </span>
             </div>
-
-            <nav className="flex flex-wrap items-center gap-7 text-[15px] font-medium text-[#4A433D]">
-              <button
-                onClick={() => scrollToSection("where-it-began")}
-                className="hover:text-[#1F1B18] transition-colors cursor-pointer"
+            <nav aria-label="Footer" className="flex gap-10">
+              <a
+                href="#top"
+                className="py-3 text-[13px] uppercase tracking-[0.22em] text-white no-underline"
+              >
+                Home
+              </a>
+              <a
+                href="#about"
+                className="py-3 text-[13px] uppercase tracking-[0.22em] text-white no-underline"
               >
                 About
-              </button>
-              <button
-                onClick={() => scrollToSection("insights")}
-                className="hover:text-[#1F1B18] transition-colors cursor-pointer"
-              >
-                Insights
-              </button>
-              <button
-                onClick={() => scrollToSection("contact")}
-                className="hover:text-[#1F1B18] transition-colors cursor-pointer"
-              >
-                Contact
-              </button>
-              <a
-                href="https://www.diamondportfolio.com.au/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#1F1B18] transition-colors"
-              >
-                Australian Diamond Portfolio
               </a>
             </nav>
           </div>
-
-          <div className="text-[13px] text-[#6B625A] max-w-3xl leading-relaxed">
-            General information only, not financial, investment or legal advice. [Leave space for
-            final disclaimer approved by ADP directors.]
-          </div>
-
-          <div className="pt-4 border-t border-[#E6DCD0] flex flex-col sm:flex-row sm:items-center justify-between text-[13px] text-[#6B625A] gap-4">
-            <div>© 2026 Daniel Riemann</div>
-            <div>Pink Diamond Specialist · Sydney, Australia</div>
-          </div>
+          <p className="m-0 border-t border-white/15 pt-6 text-[13px] leading-relaxed text-[#c8c9cc]">
+            General information only, not financial, investment or legal advice.
+          </p>
         </div>
       </footer>
-
-      {/* Article & Story Reader Modal */}
-      <ArticleModal
-        article={selectedArticle}
-        isOpen={Boolean(selectedArticle)}
-        onClose={() => setSelectedArticle(null)}
-      />
     </div>
   );
 }
