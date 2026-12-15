@@ -184,7 +184,7 @@ function Shimmer({
   return (
     <div
       aria-hidden="true"
-      className="dr-sweep pointer-events-none absolute -bottom-[10%] -top-[10%] left-0 mix-blend-screen"
+      className="dr-sweep pointer-events-none absolute -bottom-[10%] -top-[10%] left-0 skew-x-[-20deg] mix-blend-screen"
       style={{
         width,
         background: `linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,${alpha}) 50%, rgba(255,255,255,0) 100%)`,
