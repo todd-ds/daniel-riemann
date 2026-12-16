@@ -406,7 +406,7 @@ function IndexPage() {
                   src={IMG.gemsRow}
                   alt="A row of Argyle pink and blue diamonds in pear, oval, heart, round, radiant and princess cuts"
                   delay={-2.5}
-                  frame={false}
+                  frameVariant="glow"
                 />
               </div>
               <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-6 text-[17px] leading-[1.8] text-[#4a5163]">
@@ -498,6 +498,7 @@ function IndexPage() {
                   alt="Daniel Riemann standing beside a blue parrot artwork"
                   delay={-5}
                   shimmerDelay={1.6}
+                  frameVariant="glow"
                   objectPosition="50% 40%"
                 />
               </div>
