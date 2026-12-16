@@ -366,7 +366,7 @@ function IndexPage() {
               </div>
             </div>
             <div className="relative ml-auto flex min-w-0 max-w-[680px] flex-[1_1_520px] items-end">
-              <div className="relative mb-10 w-full">
+              <div className="relative mb-10 w-full md:-translate-y-[100px]">
                 <img
                   src={IMG.heroCutout}
                   alt="Daniel Riemann in a navy jacket and white shirt"
