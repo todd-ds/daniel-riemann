@@ -5,7 +5,8 @@ import { ParallaxBackdrop } from "@/components/ParallaxBackdrop";
 
 // Images live in /public/images (served from the site root).
 const IMG = {
-  heroCutout: "/images/daniel-cutout.jpg",
+  // Transparent cut-out of Daniel (no background), so he sits directly on the hero.
+  heroCutout: "https://files.leadconnectorhq.com/file/6b03a2368b5100b36a9578b0/daniel2.webp",
   heroBackdrop:
     "https://files.leadconnectorhq.com/file/6b2312016d7ec56cae2cfe70/background-hero-diamonds.webp",
   gemsRow: "/images/gems-row.jpg",
@@ -35,9 +36,9 @@ export const Route = createFileRoute("/")({
           "Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra, Western Australia.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: IMG.heroCutout },
+      { property: "og:image", content: IMG.heroBackdrop },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: IMG.heroCutout },
+      { name: "twitter:image", content: IMG.heroBackdrop },
     ],
     links: [
       {
@@ -374,12 +375,19 @@ function IndexPage() {
             </div>
             <div className="relative ml-auto flex min-w-0 max-w-[680px] flex-[1_1_520px] items-end">
               <div className="relative mb-10 w-full max-w-[480px] md:ml-auto md:-translate-y-[100px]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[18px] bg-raised">
+                <div className="relative aspect-[4/5] overflow-hidden">
                   <img
                     src={IMG.heroCutout}
                     alt="Daniel Riemann in a navy jacket and white shirt"
-                    className="absolute block max-w-none mix-blend-multiply"
-                    style={{ width: "153.4%", left: "-41.7%", top: "-26.8%", height: "auto" }}
+                    className="absolute block max-w-none"
+                    style={{
+                      width: "150%",
+                      left: "-26.8%",
+                      top: "14.1%",
+                      height: "auto",
+                      maskImage: "linear-gradient(to top, transparent 0%, #000 8%)",
+                      WebkitMaskImage: "linear-gradient(to top, transparent 0%, #000 8%)",
+                    }}
                   />
                 </div>
               </div>
