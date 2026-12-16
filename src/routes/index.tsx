@@ -347,7 +347,11 @@ function IndexPage() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div
               className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${IMG.heroBackdrop})` }}
+              style={{
+                backgroundImage: `url(${IMG.heroBackdrop})`,
+                // Mirrored horizontally so the diamond row sits on the left of the hero.
+                transform: "scaleX(-1)",
+              }}
             />
             <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.2)" }} />
           </div>
