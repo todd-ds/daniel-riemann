@@ -348,7 +348,7 @@ function IndexPage() {
               className="absolute inset-0 bg-cover bg-center"
               style={{ backgroundImage: `url(${IMG.heroBackdrop})` }}
             />
-            <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.4)" }} />
+            <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.2)" }} />
           </div>
           <div className={`${container} flex flex-wrap items-end gap-8`}>
             <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 py-16 md:py-[clamp(64px,9vw,140px)]">
