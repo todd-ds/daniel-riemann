@@ -367,10 +367,6 @@ function IndexPage() {
             </div>
             <div className="relative ml-auto flex min-w-0 max-w-[680px] flex-[1_1_520px] items-end">
               <div className="relative mb-10 w-full">
-                <TraceFrame
-                  fill="#fbf6f8"
-                  style={{ left: "16%", top: "14%", width: "84%", height: "86%" }}
-                />
                 <img
                   src={IMG.heroCutout}
                   alt="Daniel Riemann in a navy jacket and white shirt"
