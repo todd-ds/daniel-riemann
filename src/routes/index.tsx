@@ -9,7 +9,8 @@ const IMG = {
   heroCutout: "https://files.leadconnectorhq.com/file/6b23186f08b5b4cd19dda1a4/daniel-trans.png",
   heroBackdrop:
     "https://files.leadconnectorhq.com/file/6b2312016d7ec56cae2cfe70/background-hero-diamonds.webp",
-  gemsRow: "/images/gems-row.jpg",
+  gemsRow:
+    "https://files.leadconnectorhq.com/file/6b232009f9bff889243df2a4/daniel-riemann-pink-diamonds.webp",
   danielFull: "/images/daniel-full.jpg",
   danielOutdoor: "/images/daniel-outdoor.jpg",
   redRadiant: "/images/red-radiant.jpg",
@@ -411,7 +412,7 @@ function IndexPage() {
               <div className="min-w-0 flex-[1_1_420px]">
                 <FramedImage
                   src={IMG.gemsRow}
-                  alt="A row of Argyle pink and blue diamonds in pear, oval, heart, round, radiant and princess cuts"
+                  alt="Four Argyle pink diamonds in pear, round and cushion cuts on an Australian Diamond Portfolio card"
                   delay={-2.5}
                   frameVariant="glow"
                 />
