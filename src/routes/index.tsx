@@ -6,6 +6,8 @@ import { ParallaxBackdrop } from "@/components/ParallaxBackdrop";
 // Images live in /public/images (served from the site root).
 const IMG = {
   heroCutout: "/images/daniel-cutout.jpg",
+  heroBackdrop:
+    "https://files.leadconnectorhq.com/file/6b2312016d7ec56cae2cfe70/background-hero-diamonds.webp",
   gemsRow: "/images/gems-row.jpg",
   danielFull: "/images/daniel-full.jpg",
   danielOutdoor: "/images/daniel-outdoor.jpg",
@@ -59,9 +61,9 @@ function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-function Accent({ children }: { children: ReactNode }) {
+function Accent({ children, color = ACCENT }: { children: ReactNode; color?: string }) {
   return (
-    <em className="italic" style={{ color: ACCENT }}>
+    <em className="italic" style={{ color }}>
       {children}
     </em>
   );
@@ -335,43 +337,51 @@ function IndexPage() {
 
       <main>
         {/* Above the fold */}
-        <section aria-labelledby="hero-title" className="border-b border-[#ebebeb]">
+        <section
+          aria-labelledby="hero-title"
+          className="relative isolate overflow-hidden border-b border-[#ebebeb]"
+        >
+          {/* Diamond photograph behind the hero */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            <div
+              className="absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url(${IMG.heroBackdrop})` }}
+            />
+            <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.64)" }} />
+          </div>
           <div className={`${container} flex flex-wrap items-end gap-8`}>
             <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 py-16 md:py-[clamp(64px,9vw,140px)]">
-              <div className="h-px w-14" style={{ background: ACCENT }} />
+              <div className="h-px w-14" style={{ background: "var(--charcoal-eyebrow)" }} />
               <h1
                 id="hero-title"
-                className="dr-display m-0 text-[clamp(48px,6.4vw,92px)] font-light leading-[1.02] tracking-[-0.01em] text-[#1f2533]"
+                className="dr-display m-0 text-[clamp(48px,6.4vw,92px)] font-light leading-[1.02] tracking-[-0.01em] text-ivory"
               >
                 Daniel Riemann
               </h1>
-              <p
-                className="dr-display m-0 text-[clamp(22px,2.2vw,30px)] leading-tight"
-                style={{ color: NAVY }}
-              >
-                <Accent>Pink</Accent> Diamond Specialist
+              <p className="dr-display m-0 text-[clamp(22px,2.2vw,30px)] leading-tight text-ivory/85">
+                <Accent color="var(--charcoal-eyebrow)">Pink</Accent> Diamond Specialist
               </p>
-              <p className="m-0 max-w-[470px] text-[19px] leading-[1.65] text-[#4a5163]">
+              <p className="m-0 max-w-[470px] text-[19px] leading-[1.65] text-charcoal-body">
                 Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra,
                 Western Australia.
               </p>
               <div className="pt-4">
-                <a
-                  href="#about"
-                  className={`${buttonBase} bg-[#2d3b60] text-white hover:bg-[#1f2533]`}
-                >
+                <a href="#about" className={`${buttonBase} bg-ivory text-ink hover:bg-sand`}>
                   About Daniel
                   <Chevron />
                 </a>
               </div>
             </div>
             <div className="relative ml-auto flex min-w-0 max-w-[680px] flex-[1_1_520px] items-end">
-              <div className="relative mb-10 w-full md:-translate-y-[100px]">
-                <img
-                  src={IMG.heroCutout}
-                  alt="Daniel Riemann in a navy jacket and white shirt"
-                  className="relative block aspect-[1743/1800] h-auto w-full object-cover mix-blend-multiply"
-                />
+              <div className="relative mb-10 w-full max-w-[480px] md:ml-auto md:-translate-y-[100px]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[18px] bg-raised">
+                  <img
+                    src={IMG.heroCutout}
+                    alt="Daniel Riemann in a navy jacket and white shirt"
+                    className="absolute block max-w-none mix-blend-multiply"
+                    style={{ width: "153.4%", left: "-41.7%", top: "-26.8%", height: "auto" }}
+                  />
+                </div>
               </div>
             </div>
           </div>
