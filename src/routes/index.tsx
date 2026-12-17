@@ -328,7 +328,7 @@ function IndexPage() {
               Home
             </a>
             <a
-              href="#about"
+              href="/about"
               className="border-b border-transparent py-3.5 text-[13px] uppercase tracking-[1.5px] text-[#4a5163] no-underline transition-colors hover:border-[#1f2533] hover:text-[#1f2533] sm:tracking-[0.22em]"
             >
               About
