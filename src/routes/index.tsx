@@ -363,7 +363,7 @@ function IndexPage() {
             <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.2)" }} />
           </div>
           <div className={`${container} flex flex-wrap items-end gap-8`}>
-            <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 pb-[180px] md:pt-[clamp(40px,6vw,90px)] md:pb-[clamp(64px,9vw,140px)] mt-0 pt-[5px]">
+            <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 pb-[72px] pt-[5px] md:pt-[clamp(16px,2vw,32px)] md:pb-[clamp(24px,3vw,48px)]">
               <div className="h-px w-14" style={{ background: "var(--charcoal-eyebrow)" }} />
               <h1
                 id="hero-title"
