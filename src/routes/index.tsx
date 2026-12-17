@@ -378,7 +378,7 @@ function IndexPage() {
                 Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra,
                 Western Australia.
               </p>
-              <div className="pt-4">
+              <div className="pt-4 pb-[60px]">
                 <a href="#about" className={`${buttonBase} bg-ivory text-ink hover:bg-sand`}>
                   About Daniel
                   <Chevron />
