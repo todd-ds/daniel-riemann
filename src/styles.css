@@ -51,6 +51,7 @@
   --color-label: var(--label);
   --color-rose: var(--rose);
   --color-rose-hover: var(--rose-hover);
+  --color-pink-bright: var(--pink-bright);
   --color-navy: var(--navy);
 }
 
@@ -70,6 +71,7 @@
   --label: oklch(0.498 0.016 57.2); /* #6B625A small labels */
   --rose: oklch(0.505 0.118 10.5); /* #9A4A5E accent muted rose */
   --rose-hover: oklch(0.395 0.098 11.2); /* #6E3142 link hover */
+  --pink-bright: oklch(0.575 0.156 7); /* #C14969 hero "Pink" highlight */
   --navy: oklch(0.359 0.067 267.3); /* #2D3B60 image frame hairline */
   --border: oklch(0.805 0.018 70.5); /* #CDBFB2 dividers/borders */
   --border-subtle: oklch(0.892 0.015 73.1); /* #E6DCD0 */

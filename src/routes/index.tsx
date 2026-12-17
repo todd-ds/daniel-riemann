@@ -225,7 +225,7 @@ function IndexPage() {
                 Daniel Riemann
               </h1>
               <p className="dr-display m-0 text-[clamp(22px,2.2vw,30px)] leading-tight text-ink">
-                <Accent color="var(--charcoal-eyebrow)">Pink</Accent> Diamond Specialist
+                <Accent color="var(--pink-bright)">Pink</Accent> Diamond Specialist
               </p>
               <p className="m-0 max-w-[470px] text-[19px] leading-[1.65] text-ivory text-secondary-foreground">
                 Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra,
