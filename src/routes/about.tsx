@@ -1,16 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { CSSProperties, ReactNode } from "react";
 
-import { ParallaxBackdrop } from "@/components/ParallaxBackdrop";
-
 const IMG = {
   heroCutout: "https://files.leadconnectorhq.com/file/6b233a975420d791db7bcf73/daniel700x652.webp",
   heroBackdrop:
     "https://files.leadconnectorhq.com/file/6b23423496391cdf19397791/background-white-diamonds.webp",
   gemsRow:
     "https://files.leadconnectorhq.com/file/6b234045fd32cd4cdb099617/rare-diamonds-daniel-riemann.webp",
-  argyleBackdrop:
-    "https://files.leadconnectorhq.com/file/6b20ccad924ea573a0e120bc/photo-2026-06-26-13-58-05.jpeg",
 };
 
 const NAVY = "#2d3b60";
@@ -55,22 +51,6 @@ function Accent({ children, color = ACCENT }: { children: ReactNode; color?: str
     <em className="italic" style={{ color }}>
       {children}
     </em>
-  );
-}
-
-function Chevron() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path d="M9 5l7 7-7 7" />
-    </svg>
   );
 }
 
@@ -394,45 +374,6 @@ function AboutPage() {
                 </a>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Collection CTA */}
-        <section
-          aria-labelledby="collection-title"
-          className="relative isolate overflow-hidden border-b border-[#ebebeb] bg-[#fbf6f8]"
-        >
-          <ParallaxBackdrop src={IMG.argyleBackdrop} opacity={0.1} />
-          <div
-            className={`${container} relative flex flex-col items-center gap-10 py-[clamp(72px,9vw,120px)] text-center`}
-          >
-            <h2
-              id="collection-title"
-              className="dr-display m-0 max-w-[820px] text-[clamp(28px,3.2vw,44px)] font-light leading-[1.2]"
-              style={{ color: NAVY }}
-            >
-              Explore the collection at Australian Diamond Portfolio
-            </h2>
-            <p className="m-0 max-w-[560px] text-[17px] leading-[1.8] text-[#4a5163]">
-              For physical inspections, certified stone inquiries and personal advisory regarding
-              Argyle pink diamonds.
-            </p>
-            <a
-              href="https://www.diamondportfolio.com.au/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${buttonBase} border border-[#2d3b60] text-[#2d3b60] hover:bg-[#2d3b60] hover:text-white`}
-            >
-              <span>Visit Australian Diamond Portfolio</span>
-              <ExternalArrow />
-            </a>
-            <a
-              href="/"
-              className="inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.22em] text-[#4a5163] no-underline transition-colors hover:text-[#1f2533]"
-            >
-              Back to home
-              <Chevron />
-            </a>
           </div>
         </section>
       </main>
