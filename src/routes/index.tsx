@@ -363,7 +363,7 @@ function IndexPage() {
             <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.2)" }} />
           </div>
           <div className={`${container} flex flex-wrap items-end gap-8`}>
-            <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 pb-[72px] pt-[5px] md:pt-[clamp(16px,2vw,32px)] md:pb-[clamp(24px,3vw,48px)]">
+            <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 pt-[5px] md:pt-[clamp(16px,2vw,32px)] md:pb-[clamp(24px,3vw,48px)] pb-[72px]">
               <div className="h-px w-14" style={{ background: "var(--charcoal-eyebrow)" }} />
               <h1
                 id="hero-title"
@@ -378,7 +378,7 @@ function IndexPage() {
                 Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra,
                 Western Australia.
               </p>
-              <div className="pt-4 pb-[60px]">
+              <div className="pt-0 pb-[100px]">
                 <a href="#about" className={`${buttonBase} bg-ivory text-ink hover:bg-sand`}>
                   About Daniel
                   <Chevron />
