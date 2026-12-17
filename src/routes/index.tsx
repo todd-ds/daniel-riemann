@@ -55,14 +55,6 @@ export const Route = createFileRoute("/")({
 
 const container = "mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-16";
 
-function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="m-0 text-[12px] font-normal uppercase tracking-[0.3em]" style={{ color: ACCENT }}>
-      {children}
-    </p>
-  );
-}
-
 function Accent({ children, color = ACCENT }: { children: ReactNode; color?: string }) {
   return (
     <em className="italic" style={{ color }}>
@@ -406,7 +398,6 @@ function IndexPage() {
         <section aria-labelledby="adp-title" className="py-[clamp(48px,6vw,88px)]">
           <div className={`${container} flex flex-col gap-[clamp(36px,4.5vw,64px)]`}>
             <div className="flex flex-col items-center gap-7 text-center">
-              <Eyebrow>The Brokerage</Eyebrow>
               <h2
                 id="adp-title"
                 className="dr-display m-0 max-w-[860px] text-[clamp(32px,3.8vw,50px)] font-light leading-[1.18] text-[#1f2533]"
@@ -497,7 +488,6 @@ function IndexPage() {
         >
           <div className={`${container} flex flex-col gap-[clamp(64px,8vw,112px)]`}>
             <div className="flex flex-col items-center gap-7 text-center">
-              <Eyebrow>Commitment</Eyebrow>
               <h2
                 id="commitment-title"
                 className="dr-display m-0 max-w-[860px] text-[clamp(32px,3.8vw,50px)] font-light leading-[1.18] text-[#1f2533]"
@@ -582,7 +572,6 @@ function IndexPage() {
           <div className={`${container} flex flex-col gap-[clamp(80px,10vw,140px)]`}>
             <div className="flex flex-wrap-reverse items-center gap-[clamp(48px,7vw,104px)]">
               <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7 text-[17px] leading-[1.8] text-[#4a5163]">
-                <Eyebrow>Every Portfolio, Considered</Eyebrow>
                 <p className="m-0 text-[21px] leading-[1.6] text-[#1f2533]">
                   Daniel has served investors who acquired larger multi-million dollar portfolios,
                   through to those looking to acquire one or two beautiful investment-quality

@@ -50,14 +50,6 @@ export const Route = createFileRoute("/about")({
 
 const container = "mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-16";
 
-function Eyebrow({ children, color = ACCENT }: { children: ReactNode; color?: string }) {
-  return (
-    <p className="m-0 text-[12px] font-normal uppercase tracking-[0.3em]" style={{ color }}>
-      {children}
-    </p>
-  );
-}
-
 function Accent({ children, color = ACCENT }: { children: ReactNode; color?: string }) {
   return (
     <em className="italic" style={{ color }}>
@@ -226,9 +218,6 @@ function AboutPage() {
           <div className={`${container} flex flex-wrap items-end gap-8`}>
             <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 pt-[10px] pb-[120px] md:pt-[clamp(40px,6vw,90px)] md:pb-[clamp(64px,9vw,120px)]">
               <div className="h-px w-14" style={{ background: "var(--charcoal-eyebrow)" }} />
-              <Eyebrow color="var(--charcoal-eyebrow)">
-                Personal biography &amp; professional ethos
-              </Eyebrow>
               <h1
                 id="about-title"
                 className="dr-display m-0 text-[clamp(44px,5.6vw,80px)] font-light leading-[1.02] tracking-[-0.01em] text-ivory"
@@ -260,7 +249,6 @@ function AboutPage() {
         <section aria-labelledby="work-title" className="py-[clamp(72px,9vw,140px)]">
           <div className={`${container} flex flex-wrap gap-[clamp(40px,6vw,96px)]`}>
             <div className="flex min-w-0 flex-[0_1_240px] flex-col gap-5">
-              <Eyebrow>The work</Eyebrow>
               <p className="m-0 text-[13px] leading-[1.7] uppercase tracking-[0.18em] text-[#4a5163]">
                 Australian Diamond Portfolio
                 <br />
@@ -315,7 +303,6 @@ function AboutPage() {
               </div>
             </div>
             <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6 text-[17px] leading-[1.8] text-[#4a5163]">
-              <Eyebrow>Where it all began</Eyebrow>
               <h2
                 id="began-title"
                 className="dr-display m-0 text-[clamp(28px,3.2vw,42px)] font-light leading-[1.15] text-[#1f2533]"
@@ -350,7 +337,6 @@ function AboutPage() {
         <section aria-labelledby="commitment-title" className="py-[clamp(72px,9vw,140px)]">
           <div className={`${container} flex flex-col gap-[clamp(40px,5vw,64px)]`}>
             <div className="flex flex-col items-center gap-7 text-center">
-              <Eyebrow>A personal commitment to excellence</Eyebrow>
               <h2
                 id="commitment-title"
                 className="dr-display m-0 max-w-[860px] text-[clamp(30px,3.6vw,48px)] font-light leading-[1.18] text-[#1f2533]"
@@ -416,7 +402,6 @@ function AboutPage() {
           <div
             className={`${container} relative flex flex-col items-center gap-10 py-[clamp(72px,9vw,120px)] text-center`}
           >
-            <Eyebrow>Australian Diamond Portfolio</Eyebrow>
             <h2
               id="collection-title"
               className="dr-display m-0 max-w-[820px] text-[clamp(28px,3.2vw,44px)] font-light leading-[1.2]"
