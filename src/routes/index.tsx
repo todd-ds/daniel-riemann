@@ -385,9 +385,11 @@ function IndexPage() {
                 </a>
               </div>
             </div>
-            <div className="relative ml-auto flex min-w-0 max-w-[680px] flex-[1_1_520px] items-end">
-              <div className="relative w-full max-w-[480px] md:ml-auto">
-                <div className="relative aspect-[4/5] overflow-hidden">
+            <div className="relative ml-auto flex min-w-0 max-w-[700px] flex-[0_1_700px] items-end lg:-mr-16">
+              <div className="relative w-full max-w-[700px] md:ml-auto">
+                {/* Frame matches the cut-out's own 700 × 652 proportions so the
+                    portrait renders at its full uploaded size, uncropped. */}
+                <div className="relative aspect-[700/652] overflow-hidden">
                   <img
                     src={IMG.heroCutout}
                     alt="Daniel Riemann in a navy jacket and white shirt"
