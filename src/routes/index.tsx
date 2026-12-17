@@ -319,7 +319,7 @@ function IndexPage() {
               href="https://www.diamondportfolio.com.au/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`${buttonBase} border border-[#2d3b60] text-[#2d3b60] hover:bg-[#2d3b60] hover:text-white`}
+              className={`${buttonBase} border border-[#2d3b60] bg-[#2d3b60] text-white hover:bg-transparent hover:text-[#2d3b60]`}
             >
               <span>Visit Australian Diamond Portfolio</span>
               <ExternalArrow />
