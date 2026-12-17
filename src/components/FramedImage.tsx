@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
-/** Muted rose used for the accent dashes, numbers and rules. */
-export const ACCENT = "#c23a6c";
+/** Navy used for the accent dashes, numbers and rules. */
+export const ACCENT = "#2d3b60";
 
 /** Navy used for every image frame hairline (see --navy in styles.css). */
 export const FRAME_NAVY = "var(--navy)";

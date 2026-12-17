@@ -56,7 +56,7 @@ export function ArticleModal({ article, isOpen, onClose }: ArticleModalProps) {
           <span>Daniel Riemann · Sydney</span>
           <button
             onClick={onClose}
-            className="text-[#9A4A5E] font-medium hover:underline cursor-pointer"
+            className="text-[#2d3b60] font-medium hover:underline cursor-pointer"
           >
             Close article
           </button>

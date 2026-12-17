@@ -13,8 +13,8 @@ const IMG = {
     "https://files.leadconnectorhq.com/file/6b20ccad924ea573a0e120bc/photo-2026-06-26-13-58-05.jpeg",
 };
 
-const ACCENT = "#c23a6c";
 const NAVY = "#2d3b60";
+const ACCENT = NAVY;
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -218,7 +218,10 @@ function AboutPage() {
           </div>
           <div className={`${container} flex flex-wrap items-end gap-8`}>
             <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 pt-[10px] pb-[120px] md:pt-[clamp(40px,6vw,90px)] md:pb-[clamp(64px,9vw,120px)]">
-              <div className="h-px w-14" style={{ background: "var(--charcoal-eyebrow)" }} />
+              <div
+                className="h-px w-14"
+                style={{ background: "color-mix(in srgb, var(--navy) 45%, var(--ivory))" }}
+              />
               <h1
                 id="about-title"
                 className="dr-display m-0 text-[clamp(44px,5.6vw,80px)] font-light leading-[1.02] tracking-[-0.01em] text-ivory"

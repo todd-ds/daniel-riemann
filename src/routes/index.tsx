@@ -217,7 +217,7 @@ function IndexPage() {
           </div>
           <div className={`${container} flex flex-wrap items-end gap-8`}>
             <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 pt-[5px] md:pt-[clamp(16px,2vw,32px)] md:pb-[clamp(24px,3vw,48px)] pb-[72px]">
-              <div className="h-px w-14" style={{ background: "var(--charcoal-eyebrow)" }} />
+              <div className="h-px w-14" style={{ background: "var(--navy)" }} />
               <h1
                 id="hero-title"
                 className="dr-display m-0 text-[clamp(48px,6.4vw,92px)] font-light leading-[1.02] tracking-[-0.01em] text-ivory text-secondary-foreground"

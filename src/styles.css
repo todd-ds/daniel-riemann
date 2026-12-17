@@ -87,12 +87,12 @@
   --secondary-foreground: var(--ink);
   --muted: var(--sand);
   --muted-foreground: var(--label);
-  --accent: var(--rose);
+  --accent: var(--navy);
   --accent-foreground: var(--raised);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --input: var(--border-subtle);
-  --ring: var(--rose);
+  --ring: var(--navy);
 }
 
 @layer base {
@@ -141,7 +141,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--rose);
+  color: var(--navy);
 }
 
 .eyebrow-label-charcoal {
@@ -150,7 +150,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--charcoal-eyebrow);
+  color: color-mix(in srgb, var(--navy) 45%, var(--ivory));
 }
 
 .btn-pill-primary {
@@ -195,14 +195,14 @@
 }
 
 .editorial-link {
-  color: var(--rose);
+  color: var(--navy);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
   transition: color 0.2s ease;
 }
 .editorial-link:hover {
-  color: var(--rose-hover);
+  color: var(--ink);
 }
 
 /* ---------- Homepage: display type and animated frames ---------- */
@@ -253,7 +253,7 @@
     stroke: var(--dr-glow-base, var(--border-subtle));
   }
   50% {
-    stroke: var(--dr-glow-accent, var(--rose));
+    stroke: var(--dr-glow-accent, var(--navy));
   }
 }
 .dr-trace {
