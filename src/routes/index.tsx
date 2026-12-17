@@ -6,7 +6,8 @@ import { ParallaxBackdrop } from "@/components/ParallaxBackdrop";
 // Images live in /public/images (served from the site root).
 const IMG = {
   // Transparent cut-out of Daniel (no background), so he sits directly on the hero.
-  heroCutout: "https://files.leadconnectorhq.com/file/6b23186f08b5b4cd19dda1a4/daniel-trans.png",
+  heroCutout:
+    "https://files.leadconnectorhq.com/file/6b23248d6d7ec56cae2f55f5/daniel-trans-centre.webp",
   heroBackdrop:
     "https://files.leadconnectorhq.com/file/6b2312016d7ec56cae2cfe70/background-hero-diamonds.webp",
   gemsRow:
@@ -379,15 +380,13 @@ function IndexPage() {
               </div>
             </div>
             <div className="relative ml-auto flex min-w-0 max-w-[680px] flex-[1_1_520px] items-end">
-              <div className="relative mb-10 w-full max-w-[480px] md:ml-auto md:-translate-y-[100px]">
+              <div className="relative w-full max-w-[480px] md:ml-auto">
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <img
                     src={IMG.heroCutout}
                     alt="Daniel Riemann in a navy jacket and white shirt"
-                    className="absolute bottom-0 block max-w-none"
+                    className="absolute bottom-0 left-0 block w-full max-w-none"
                     style={{
-                      width: "118%",
-                      left: "-9%",
                       height: "auto",
                       maskImage: "linear-gradient(to top, transparent 0%, #000 12%)",
                       WebkitMaskImage: "linear-gradient(to top, transparent 0%, #000 12%)",
