@@ -400,7 +400,7 @@ function IndexPage() {
                     height="30"
                     viewBox="0 0 32 32"
                     fill="none"
-                    stroke={ACCENT}
+                    stroke={NAVY}
                     strokeWidth="1.2"
                   >
                     <path d="M6 12l5-6h10l5 6-10 14z" />
