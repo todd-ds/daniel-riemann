@@ -8,7 +8,7 @@ const IMG = {
   // Transparent cut-out of Daniel (no background), so he sits directly on the hero.
   heroCutout: "https://files.leadconnectorhq.com/file/6b233a975420d791db7bcf73/daniel700x652.webp",
   heroBackdrop:
-    "https://files.leadconnectorhq.com/file/6b2312016d7ec56cae2cfe70/background-hero-diamonds.webp",
+    "https://files.leadconnectorhq.com/file/6b235a296d7ec56cae367e85/background-diamoind-blue.webp",
   gemsRow:
     "https://files.leadconnectorhq.com/file/6b232009f9bff889243df2a4/daniel-riemann-pink-diamonds.webp",
   danielFull: "/images/daniel-full.jpg",
@@ -341,21 +341,27 @@ function IndexPage() {
             className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
           >
             <div
-              className="absolute bg-cover bg-bottom"
+              className="absolute bg-cover"
               style={{
                 backgroundImage: `url(${IMG.heroBackdrop})`,
-                // Mirrored horizontally so the diamond row sits on the left of the hero.
-                transform: "scaleX(-1)",
-                // Overhangs to the right, which pushes the diamond row further right
-                // while keeping every edge covered (no seam). Bottom-aligned so the
-                // whole row of stones sits in frame rather than being cropped.
+                // Anchored to the left edge, so the stones read from the left of the
+                // hero and the image never shifts as the viewport widens.
+                backgroundPosition: "left bottom",
                 top: 0,
                 bottom: 0,
                 left: 0,
-                right: "-12%",
+                right: 0,
               }}
             />
-            <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.2)" }} />
+            {/* Scrim weighted to the left, where the ivory copy sits, so the light
+                blue backdrop never washes the text out. */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(26,22,20,0.5) 0%, rgba(26,22,20,0.34) 34%, rgba(26,22,20,0.12) 58%, rgba(26,22,20,0.04) 100%)",
+              }}
+            />
             {/* Same left-to-right light sweep as the framed images below. */}
             <Shimmer width="13%" alpha={0.2} />
           </div>
