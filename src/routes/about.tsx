@@ -6,7 +6,7 @@ import { ParallaxBackdrop } from "@/components/ParallaxBackdrop";
 const IMG = {
   heroCutout: "https://files.leadconnectorhq.com/file/6b233a975420d791db7bcf73/daniel700x652.webp",
   heroBackdrop:
-    "https://files.leadconnectorhq.com/file/6b2312016d7ec56cae2cfe70/background-hero-diamonds.webp",
+    "https://files.leadconnectorhq.com/file/6b23423496391cdf19397791/background-white-diamonds.webp",
   gemsRow:
     "https://files.leadconnectorhq.com/file/6b234045fd32cd4cdb099617/rare-diamonds-daniel-riemann.webp",
   argyleBackdrop:
@@ -513,7 +513,9 @@ function AboutPage() {
           </div>
           <div className="flex flex-col gap-3 border-t border-white/15 pt-6">
             <p className="m-0 max-w-[820px] text-[13px] leading-relaxed text-[#c8c9cc]">
-              General information only, not financial, investment or legal advice. Daniel Riemann and Australian Diamond Portfolio are not affiliated with Rio Tinto, the Argyle mine or GIA.
+              General information only, not financial, investment or legal advice. Daniel Riemann
+              and Australian Diamond Portfolio are not affiliated with Rio Tinto, the Argyle mine or
+              GIA.
             </p>
             <p className="m-0 text-[13px] leading-relaxed text-[#c8c9cc]">© 2026 Daniel Riemann</p>
           </div>
