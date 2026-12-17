@@ -385,7 +385,7 @@ function IndexPage() {
                 </a>
               </div>
             </div>
-            <div className="relative ml-auto flex min-w-0 max-w-[700px] flex-[0_1_700px] items-end lg:-mr-16">
+            <div className="relative ml-auto flex min-w-0 max-w-[700px] flex-[0_1_700px] items-end lg:-mr-16 2xl:-mr-32">
               <div className="relative w-full max-w-[700px] md:ml-auto">
                 {/* Frame matches the cut-out's own 700 × 652 proportions so the
                     portrait renders at its full uploaded size, uncropped. */}
