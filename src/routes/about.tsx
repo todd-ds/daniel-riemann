@@ -223,7 +223,7 @@ function AboutPage() {
                 id="about-title"
                 className="dr-display m-0 text-[clamp(44px,5.6vw,80px)] font-light leading-[1.02] tracking-[-0.01em] text-ivory"
               >
-                About Daniel <Accent color="var(--charcoal-eyebrow)">Riemann</Accent>
+                About Daniel <Accent color="var(--navy)">Riemann</Accent>
               </h1>
               <p className="m-0 max-w-[470px] text-[19px] leading-[1.65] text-card">
                 Daniel Riemann began his career with Australian Diamond Portfolio in 2015 and has
