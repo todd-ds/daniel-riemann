@@ -232,10 +232,10 @@ function IndexPage() {
                 Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra,
                 Western Australia.
               </p>
-              <div className="pt-0 pb-[140px]" />
+              <div className="hidden lg:block lg:pb-[140px]" />
             </div>
-            <div className="relative ml-auto flex min-w-0 max-w-[700px] flex-[0_1_700px] items-end lg:-mr-16 2xl:-mr-32">
-              <div className="relative w-full max-w-[700px] md:ml-auto">
+            <div className="relative ml-auto flex min-w-0 max-w-[700px] flex-[0_1_700px] items-end pb-[clamp(140px,22vw,210px)] lg:pb-0 lg:-mr-16 2xl:-mr-32">
+              <div className="relative w-full max-w-[240px] sm:max-w-[300px] md:max-w-[360px] lg:max-w-[700px] md:ml-auto">
                 {/* Frame matches the cut-out's own 700 × 652 proportions so the
                     portrait renders at its full uploaded size, uncropped. */}
                 <div className="relative aspect-[700/652] overflow-hidden md:translate-x-[30px]">
