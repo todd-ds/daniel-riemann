@@ -11,6 +11,8 @@ const IMG = {
     "https://files.leadconnectorhq.com/file/6b234045fd32cd4cdb099617/rare-diamonds-daniel-riemann.webp",
   argyleBackdrop:
     "https://files.leadconnectorhq.com/file/6b20ccad924ea573a0e120bc/photo-2026-06-26-13-58-05.jpeg",
+  partnerLogos:
+    "https://vibe.filesafe.space/1796692289844880627/attachments/e7e833c9-d20f-447a-9a84-58b347fc5f23.png",
 };
 
 const ACCENT = "#c23a6c";
@@ -414,24 +416,13 @@ function AboutPage() {
         >
           <div className={`${container} flex flex-col items-center gap-7 text-center`}>
             <Eyebrow>Independent certification &amp; secure storage</Eyebrow>
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-[15px] leading-[1.6]">
-              <a
-                href="https://www.dcla.com.au/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#1f2533] underline decoration-[#c8c9cc] decoration-1 underline-offset-4 transition-colors hover:text-[#2d3b60]"
-              >
-                Diamond Certification Laboratory of Australia
-              </a>
-              <span aria-hidden="true" className="hidden h-4 w-px bg-[#ebebeb] sm:block" />
-              <a
-                href="https://www.guardianvaults.com.au/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#1f2533] underline decoration-[#c8c9cc] decoration-1 underline-offset-4 transition-colors hover:text-[#2d3b60]"
-              >
-                Guardian Vaults
-              </a>
+            <div className="w-full max-w-[980px]">
+              <img
+                src={IMG.partnerLogos}
+                alt="Independent certification and industry partners: Diamonds Graded by GIA, Diamond Dealers Club of Australia, World Federation of Diamond Bourses, Diamond Certification Laboratory of Australia (DCLA), FCRF, and Guardian Vaults"
+                loading="lazy"
+                className="mx-auto block h-auto w-full max-w-[980px] object-contain"
+              />
             </div>
           </div>
         </section>
