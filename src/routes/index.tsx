@@ -19,7 +19,8 @@ const IMG = {
     "https://files.leadconnectorhq.com/file/6b235a296d7ec56cae367e85/background-diamoind-blue.webp",
   gemsRow:
     "https://files.leadconnectorhq.com/file/6b232009f9bff889243df2a4/daniel-riemann-pink-diamonds.webp",
-  danielFull: "/images/daniel-full.jpg",
+  danielFull:
+    "https://files.leadconnectorhq.com/file/6b234045fd32cd4cdb099617/rare-diamonds-daniel-riemann.webp",
   danielOutdoor: "/images/daniel-outdoor.jpg",
   redRadiant: "/images/red-radiant.jpg",
   argyleBackdrop:
@@ -355,7 +356,7 @@ function IndexPage() {
               <div className="min-w-0 flex-[1_1_400px]">
                 <FramedImage
                   src={IMG.danielFull}
-                  alt="Daniel Riemann standing beside a blue parrot artwork"
+                  alt="Five rare natural coloured diamonds in pink, red and blue, arranged on a Beyond Rare presentation card"
                   delay={-5}
                   shimmerDelay={1.6}
                   frameVariant="glow"
