@@ -347,11 +347,18 @@ function IndexPage() {
           {/* Diamond photograph behind the hero */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div
-              className="absolute inset-0 bg-cover bg-center"
+              className="absolute bg-cover bg-bottom"
               style={{
                 backgroundImage: `url(${IMG.heroBackdrop})`,
                 // Mirrored horizontally so the diamond row sits on the left of the hero.
                 transform: "scaleX(-1)",
+                // Overhangs to the right, which pushes the diamond row further right
+                // while keeping every edge covered (no seam). Bottom-aligned so the
+                // whole row of stones sits in frame rather than being cropped.
+                top: 0,
+                bottom: 0,
+                left: 0,
+                right: "-12%",
               }}
             />
             <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.2)" }} />
