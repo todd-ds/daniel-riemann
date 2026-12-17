@@ -248,10 +248,10 @@
 @keyframes dr-glow {
   0%,
   100% {
-    stroke: var(--border-subtle);
+    stroke: var(--dr-glow-base, var(--border-subtle));
   }
   50% {
-    stroke: var(--rose);
+    stroke: var(--dr-glow-accent, var(--rose));
   }
 }
 .dr-trace {
