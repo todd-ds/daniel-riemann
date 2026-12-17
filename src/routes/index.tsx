@@ -238,7 +238,7 @@ function IndexPage() {
               <div className="relative mx-auto w-full max-w-[240px] sm:max-w-[300px] md:max-w-[360px] lg:ml-auto lg:max-w-[700px]">
                 {/* Frame matches the cut-out's own 700 × 652 proportions so the
                     portrait renders at its full uploaded size, uncropped. */}
-                <div className="relative aspect-[700/652] overflow-hidden lg:translate-x-[30px]">
+                <div className="relative aspect-[700/652] overflow-hidden lg:translate-x-[30px] pt-[10px] pb-10">
                   <img
                     src={IMG.heroCutout}
                     alt="Daniel Riemann in a navy jacket and white shirt"
