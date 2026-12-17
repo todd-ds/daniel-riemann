@@ -481,7 +481,7 @@ function IndexPage() {
                 meaningful diamond portfolio with the potential to appreciate in value over time.
               </p>
               <a
-                href="#about"
+                href="/about"
                 className={`${buttonBase} bg-[#2d3b60] text-white hover:bg-[#1f2533]`}
               >
                 About Daniel
