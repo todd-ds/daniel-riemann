@@ -8,7 +8,7 @@ const IMG = {
   heroBackdrop:
     "https://files.leadconnectorhq.com/file/6b2312016d7ec56cae2cfe70/background-hero-diamonds.webp",
   gemsRow:
-    "https://files.leadconnectorhq.com/file/6b232009f9bff889243df2a4/daniel-riemann-pink-diamonds.webp",
+    "https://files.leadconnectorhq.com/file/6b234045fd32cd4cdb099617/rare-diamonds-daniel-riemann.webp",
   argyleBackdrop:
     "https://files.leadconnectorhq.com/file/6b20ccad924ea573a0e120bc/photo-2026-06-26-13-58-05.jpeg",
 };
@@ -306,7 +306,7 @@ function AboutPage() {
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <img
                     src={IMG.gemsRow}
-                    alt="Four Argyle pink diamonds in pear, round and cushion cuts on an Australian Diamond Portfolio card"
+                    alt="Five rare natural coloured diamonds in pink, red and blue, arranged on a Beyond Rare presentation card"
                     loading="lazy"
                     className="block h-full w-full object-cover"
                   />
