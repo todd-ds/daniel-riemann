@@ -399,8 +399,8 @@ function IndexPage() {
         </section>
 
         {/* 2nd fold: ADP */}
-        <section aria-labelledby="adp-title" className="py-[clamp(96px,12vw,180px)]">
-          <div className={`${container} flex flex-col gap-[clamp(64px,8vw,112px)]`}>
+        <section aria-labelledby="adp-title" className="py-[clamp(48px,6vw,88px)]">
+          <div className={`${container} flex flex-col gap-[clamp(36px,4.5vw,64px)]`}>
             <div className="flex flex-col items-center gap-7 text-center">
               <Eyebrow>The Brokerage</Eyebrow>
               <h2
