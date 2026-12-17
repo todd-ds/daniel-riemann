@@ -344,7 +344,10 @@ function IndexPage() {
           className="relative isolate overflow-hidden border-b border-[#ebebeb]"
         >
           {/* Diamond photograph behind the hero */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+          >
             <div
               className="absolute bg-cover bg-bottom"
               style={{
@@ -361,6 +364,8 @@ function IndexPage() {
               }}
             />
             <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.2)" }} />
+            {/* Same left-to-right light sweep as the framed images below. */}
+            <Shimmer width="13%" alpha={0.2} />
           </div>
           <div className={`${container} flex flex-wrap items-end gap-8`}>
             <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-8 pt-[5px] md:pt-[clamp(16px,2vw,32px)] md:pb-[clamp(24px,3vw,48px)] pb-[72px]">
