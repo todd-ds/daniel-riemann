@@ -386,11 +386,7 @@ function IndexPage() {
                     src={IMG.heroCutout}
                     alt="Daniel Riemann in a navy jacket and white shirt"
                     className="absolute bottom-0 left-0 block w-full max-w-none"
-                    style={{
-                      height: "auto",
-                      maskImage: "linear-gradient(to top, transparent 0%, #000 12%)",
-                      WebkitMaskImage: "linear-gradient(to top, transparent 0%, #000 12%)",
-                    }}
+                    style={{ height: "auto" }}
                   />
                 </div>
               </div>
