@@ -374,7 +374,7 @@ function IndexPage() {
               <p className="dr-display m-0 text-[clamp(22px,2.2vw,30px)] leading-tight text-ivory/85">
                 <Accent color="var(--charcoal-eyebrow)">Pink</Accent> Diamond Specialist
               </p>
-              <p className="m-0 max-w-[470px] text-[19px] leading-[1.65] text-charcoal-body">
+              <p className="m-0 max-w-[470px] text-[19px] leading-[1.65] text-charcoal-body text-card">
                 Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra,
                 Western Australia.
               </p>
