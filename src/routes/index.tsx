@@ -14,7 +14,8 @@ import { ParallaxBackdrop } from "@/components/ParallaxBackdrop";
 // Images live in /public/images (served from the site root).
 const IMG = {
   // Transparent cut-out of Daniel (no background), so he sits directly on the hero.
-  heroCutout: "https://files.leadconnectorhq.com/file/6b233a975420d791db7bcf73/daniel700x652.webp",
+  heroCutout:
+    "https://files.leadconnectorhq.com/file/6b246b7508b5b4cd190aff21/daniel-reimann-diamonds700x652.webp",
   heroBackdrop:
     "https://files.leadconnectorhq.com/file/6b235a296d7ec56cae367e85/background-diamoind-blue.webp",
   gemsRow:
