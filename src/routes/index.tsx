@@ -347,7 +347,7 @@ function IndexPage() {
                 id="commitment-title"
                 className="dr-display m-0 max-w-[860px] text-[clamp(32px,3.8vw,50px)] font-light leading-[1.18] text-[#1f2533]"
               >
-                Daniel Riemann's <Accent>Commitment</Accent> to His Clients
+                Daniel Riemann's <Accent color={NAVY}>Commitment</Accent> to His Clients
               </h2>
             </div>
 
