@@ -370,14 +370,14 @@ function IndexPage() {
               <div className="h-px w-14" style={{ background: "var(--charcoal-eyebrow)" }} />
               <h1
                 id="hero-title"
-                className="dr-display m-0 text-[clamp(48px,6.4vw,92px)] font-light leading-[1.02] tracking-[-0.01em] text-ivory"
+                className="dr-display m-0 text-[clamp(48px,6.4vw,92px)] font-light leading-[1.02] tracking-[-0.01em] text-ivory text-secondary-foreground"
               >
                 Daniel Riemann
               </h1>
               <p className="dr-display m-0 text-[clamp(22px,2.2vw,30px)] leading-tight text-ivory/85">
                 <Accent color="var(--charcoal-eyebrow)">Pink</Accent> Diamond Specialist
               </p>
-              <p className="m-0 max-w-[470px] text-[19px] leading-[1.65] text-ivory">
+              <p className="m-0 max-w-[470px] text-[19px] leading-[1.65] text-ivory text-secondary-foreground">
                 Specialising in Pink, Blue, and Red Diamonds from the Argyle Mine in Kununurra,
                 Western Australia.
               </p>
