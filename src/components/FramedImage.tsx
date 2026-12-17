@@ -3,6 +3,9 @@ import type { CSSProperties } from "react";
 /** Muted rose used for the accent dashes, numbers and rules. */
 export const ACCENT = "#c23a6c";
 
+/** Navy used for every image frame hairline (see --navy in styles.css). */
+export const FRAME_NAVY = "var(--navy)";
+
 /** Pushes a hairline frame outside the element it wraps. */
 export const outsideFrame: CSSProperties = {
   left: -16,
@@ -51,7 +54,7 @@ export function TraceFrame({
           style={
             {
               animationDelay: `${delay}s`,
-              ...(accent ? { "--dr-glow-accent": accent } : null),
+              "--dr-glow-accent": accent ?? FRAME_NAVY,
               ...(base ? { "--dr-glow-base": base } : null),
             } as CSSProperties
           }
@@ -80,10 +83,9 @@ export function TraceFrame({
         height="100%"
         pathLength={100}
         fill="none"
-        stroke={ACCENT}
         strokeWidth="1.5"
         strokeDasharray="12 88"
-        style={{ animationDelay: `${delay}s` }}
+        style={{ animationDelay: `${delay}s`, stroke: FRAME_NAVY }}
       />
     </svg>
   );

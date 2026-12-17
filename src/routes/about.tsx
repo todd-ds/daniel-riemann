@@ -100,7 +100,7 @@ const outsideFrame: CSSProperties = {
   height: "calc(100% + 32px)",
 };
 
-/** The homepage's slow rose-breathing hairline, reused for continuity. */
+/** The homepage's slow breathing hairline, reused for continuity (now navy). */
 function GlowFrame({ style }: { style: CSSProperties }) {
   return (
     <svg aria-hidden="true" className="pointer-events-none absolute overflow-visible" style={style}>
@@ -112,6 +112,7 @@ function GlowFrame({ style }: { style: CSSProperties }) {
         height="100%"
         fill="none"
         strokeWidth="1"
+        style={{ "--dr-glow-accent": "var(--navy)" } as CSSProperties}
       />
     </svg>
   );
