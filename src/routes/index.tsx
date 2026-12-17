@@ -313,7 +313,7 @@ function IndexPage() {
               style={{ color: NAVY }}
             >
               With the cessation of mining and closure of the Argyle Mine in November 2020, the Pink
-              Diamonds from Argyle are now <Accent>finite</Accent>.
+              Diamonds from Argyle are now <Accent color="var(--rose)">finite</Accent>.
             </p>
             <a
               href="https://www.diamondportfolio.com.au/"
