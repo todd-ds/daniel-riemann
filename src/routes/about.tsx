@@ -513,9 +513,7 @@ function AboutPage() {
           </div>
           <div className="flex flex-col gap-3 border-t border-white/15 pt-6">
             <p className="m-0 max-w-[820px] text-[13px] leading-relaxed text-[#c8c9cc]">
-              General information only, not financial, investment or legal advice. Daniel Riemann
-              and Australian Diamond Portfolio are not affiliated with Rio Tinto, the Argyle mine or
-              GIA. [Final wording to be approved by directors.]
+              General information only, not financial, investment or legal advice. Daniel Riemann and Australian Diamond Portfolio are not affiliated with Rio Tinto, the Argyle mine or GIA.
             </p>
             <p className="m-0 text-[13px] leading-relaxed text-[#c8c9cc]">© 2026 Daniel Riemann</p>
           </div>
