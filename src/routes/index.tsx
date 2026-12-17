@@ -108,7 +108,7 @@ const buttonBase =
 function ServiceRow({ n, children }: { n: string; children: ReactNode }) {
   return (
     <li className="flex items-baseline gap-6 border-b border-[#ebebeb] py-4">
-      <span className="min-w-6 text-[12px] tracking-[0.2em]" style={{ color: ACCENT }}>
+      <span className="min-w-6 text-[12px] tracking-[0.2em]" style={{ color: NAVY }}>
         {n}
       </span>
       <span className="dr-display text-[19px] text-[#1f2533]">{children}</span>
