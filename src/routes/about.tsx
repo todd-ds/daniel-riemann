@@ -285,7 +285,7 @@ function AboutPage() {
         {/* Where it all began */}
         <section
           aria-labelledby="began-title"
-          className="border-y border-[#ebebeb] bg-[#fbf6f8] py-[clamp(72px,9vw,140px)]"
+          className="border-y border-[#ebebeb] bg-[#f1f2f4] py-[clamp(72px,9vw,140px)]"
         >
           <div className={`${container} flex flex-wrap items-center gap-[clamp(48px,7vw,104px)]`}>
             <div className="min-w-0 flex-[1_1_400px]">
