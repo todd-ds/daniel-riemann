@@ -261,7 +261,7 @@ function AboutPage() {
                 id="work-title"
                 className="dr-display m-0 text-[clamp(28px,3.2vw,42px)] font-light leading-[1.15] text-[#1f2533]"
               >
-                A decade with rare natural <Accent>coloured</Accent> diamonds.
+                A decade with rare natural <Accent color="var(--navy)">coloured</Accent> diamonds.
               </h2>
               <p className="m-0">
                 Through Australian Diamond Portfolio's specialist diamond brokerage service, Daniel
