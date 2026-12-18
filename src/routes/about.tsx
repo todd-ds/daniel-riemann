@@ -86,18 +86,11 @@ const outsideFrame: CSSProperties = {
 /** The homepage's slow breathing hairline, reused for continuity (now navy). */
 function GlowFrame({ style }: { style: CSSProperties }) {
   return (
-    <svg aria-hidden="true" className="pointer-events-none absolute overflow-visible" style={style}>
-      <rect
-        className="dr-glow"
-        x="0"
-        y="0"
-        width="100%"
-        height="100%"
-        fill="none"
-        strokeWidth="1"
-        style={{ "--dr-glow-accent": "var(--navy)" } as CSSProperties}
-      />
-    </svg>
+    <div
+      aria-hidden="true"
+      className="dr-glow pointer-events-none absolute"
+      style={{ ...style, "--dr-glow-accent": "var(--navy)" } as CSSProperties}
+    />
   );
 }
 

@@ -249,20 +249,22 @@
     transform: scale(1) rotate(45deg);
   }
 }
+/* Hairline that breathes between a soft navy and full navy. Drawn as a CSS
+   border (not an SVG stroke) so all four sides always paint, in every browser. */
 @keyframes dr-glow {
   0%,
   100% {
-    stroke: var(--dr-glow-base, var(--border-subtle));
+    border-color: var(--dr-glow-base, color-mix(in srgb, var(--navy) 40%, transparent));
   }
   50% {
-    stroke: var(--dr-glow-accent, var(--navy));
+    border-color: var(--dr-glow-accent, var(--navy));
   }
 }
 .dr-trace {
   animation: dr-trace 10s linear infinite;
 }
 .dr-glow {
-  stroke: var(--border-subtle);
+  border: 1px solid var(--dr-glow-base, color-mix(in srgb, var(--navy) 40%, transparent));
   animation: dr-glow 7s ease-in-out infinite;
 }
 .dr-sweep {

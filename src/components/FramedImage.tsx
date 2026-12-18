@@ -37,29 +37,21 @@ export function TraceFrame({
   base?: string | undefined;
 }) {
   if (variant === "glow") {
+    // A CSS border rather than an SVG stroke, so the hairline paints on all four
+    // sides (top, right, bottom, left) rather than only where the stroke lands.
     return (
-      <svg
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute overflow-visible"
-        style={style}
-      >
-        <rect
-          className="dr-glow"
-          x="0"
-          y="0"
-          width="100%"
-          height="100%"
-          fill={fill}
-          strokeWidth="1"
-          style={
-            {
-              animationDelay: `${delay}s`,
-              "--dr-glow-accent": accent ?? FRAME_NAVY,
-              ...(base ? { "--dr-glow-base": base } : null),
-            } as CSSProperties
-          }
-        />
-      </svg>
+        className="dr-glow pointer-events-none absolute"
+        style={
+          {
+            ...style,
+            animationDelay: `${delay}s`,
+            "--dr-glow-accent": accent ?? FRAME_NAVY,
+            ...(base ? { "--dr-glow-base": base } : null),
+          } as CSSProperties
+        }
+      />
     );
   }
 
