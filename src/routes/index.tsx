@@ -20,7 +20,7 @@ const IMG = {
     "https://files.leadconnectorhq.com/file/6b235a296d7ec56cae367e85/background-diamoind-blue.webp",
   // Portrait-shaped crop for tablet and mobile, where the hero is tall and narrow.
   heroBackdropMobile:
-    "https://files.leadconnectorhq.com/file/6b247e33646821a5b9f34702/background-pink-diamonds600x1067.webp",
+    "https://files.leadconnectorhq.com/file/6b247854261c75039a4eef9c/background-mobile-diamonds600x1067.webp",
   gemsRow:
     "https://files.leadconnectorhq.com/file/6b232009f9bff889243df2a4/daniel-riemann-pink-diamonds.webp",
   danielFull:
