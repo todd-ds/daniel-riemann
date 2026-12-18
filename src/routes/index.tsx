@@ -18,6 +18,9 @@ const IMG = {
     "https://files.leadconnectorhq.com/file/6b246b7508b5b4cd190aff21/daniel-reimann-diamonds700x652.webp",
   heroBackdrop:
     "https://files.leadconnectorhq.com/file/6b235a296d7ec56cae367e85/background-diamoind-blue.webp",
+  // Portrait-shaped crop for tablet and mobile, where the hero is tall and narrow.
+  heroBackdropMobile:
+    "https://files.leadconnectorhq.com/file/6b247854261c75039a4eef9c/background-mobile-diamonds600x1067.webp",
   gemsRow:
     "https://files.leadconnectorhq.com/file/6b232009f9bff889243df2a4/daniel-riemann-pink-diamonds.webp",
   danielFull:
@@ -191,12 +194,12 @@ function IndexPage() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
           >
+            {/* Desktop: wide crop anchored to the left edge, so the stones read from
+                the left of the hero and the image never shifts as the viewport widens. */}
             <div
-              className="absolute bg-cover"
+              className="absolute hidden bg-cover lg:block"
               style={{
                 backgroundImage: `url(${IMG.heroBackdrop})`,
-                // Anchored to the left edge, so the stones read from the left of the
-                // hero and the image never shifts as the viewport widens.
                 backgroundPosition: "left bottom",
                 top: 0,
                 bottom: 0,
@@ -204,13 +207,35 @@ function IndexPage() {
                 right: 0,
               }}
             />
-            {/* Scrim weighted to the left, where the ivory copy sits, so the light
+            {/* Tablet and mobile: portrait crop, bottom-aligned so the stones sit
+                under Daniel rather than behind him. */}
+            <div
+              className="absolute bg-cover lg:hidden"
+              style={{
+                backgroundImage: `url(${IMG.heroBackdropMobile})`,
+                backgroundPosition: "center bottom",
+                top: 0,
+                bottom: 0,
+                left: 0,
+                right: 0,
+              }}
+            />
+            {/* Desktop scrim, weighted to the left where the copy sits, so the light
                 blue backdrop never washes the text out. */}
             <div
-              className="absolute inset-0"
+              className="absolute inset-0 hidden lg:block"
               style={{
                 background:
                   "linear-gradient(90deg, rgba(26,22,20,0.5) 0%, rgba(26,22,20,0.34) 34%, rgba(26,22,20,0.12) 58%, rgba(26,22,20,0.04) 100%)",
+              }}
+            />
+            {/* Tablet and mobile scrim: a soft ivory veil over the top of the portrait
+                crop, so the dark copy reads while the stones stay visible below. */}
+            <div
+              className="absolute inset-0 lg:hidden"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(245,239,230,0.86) 0%, rgba(245,239,230,0.66) 34%, rgba(245,239,230,0.22) 58%, rgba(245,239,230,0) 80%)",
               }}
             />
             {/* Same left-to-right light sweep as the framed images below. */}
