@@ -482,7 +482,7 @@ function IndexPage() {
 
             <div className="flex flex-col items-center gap-14 text-center">
               <div className="relative w-full">
-                <TraceFrame style={outsideFrame} delay={-1.2} />
+                <TraceFrame style={outsideFrame} delay={-1.2} variant="glow" />
                 <div className="relative aspect-[16/7] w-full overflow-hidden bg-[#0d0d10]">
                   <img
                     src={IMG.redRadiant}
