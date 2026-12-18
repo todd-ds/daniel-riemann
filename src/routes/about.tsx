@@ -5,6 +5,9 @@ const IMG = {
   heroCutout: "https://files.leadconnectorhq.com/file/6b233a975420d791db7bcf73/daniel700x652.webp",
   heroBackdrop:
     "https://files.leadconnectorhq.com/file/6b23423496391cdf19397791/background-white-diamonds.webp",
+  // Portrait-shaped crop for tablet and mobile, where the hero is tall and narrow.
+  heroBackdropMobile:
+    "https://files.leadconnectorhq.com/file/6b247e33646821a5b9f34702/background-pink-diamonds600x1067.webp",
   gemsRow:
     "https://files.leadconnectorhq.com/file/6b234045fd32cd4cdb099617/rare-diamonds-daniel-riemann.webp",
 };
@@ -175,8 +178,9 @@ function AboutPage() {
           className="relative isolate overflow-hidden border-b border-[#ebebeb]"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            {/* Desktop: wide white-diamond crop, mirrored so the stones read from the left. */}
             <div
-              className="absolute bg-cover bg-bottom"
+              className="absolute hidden bg-cover bg-bottom lg:block"
               style={{
                 backgroundImage: `url(${IMG.heroBackdrop})`,
                 transform: "scaleX(-1)",
@@ -184,6 +188,18 @@ function AboutPage() {
                 bottom: 0,
                 left: 0,
                 right: "-12%",
+              }}
+            />
+            {/* Tablet and mobile: portrait pink-diamond crop, bottom-aligned. */}
+            <div
+              className="absolute bg-cover lg:hidden"
+              style={{
+                backgroundImage: `url(${IMG.heroBackdropMobile})`,
+                backgroundPosition: "center bottom",
+                top: 0,
+                bottom: 0,
+                left: 0,
+                right: 0,
               }}
             />
             <div className="absolute inset-0" style={{ backgroundColor: "rgba(26,22,20,0.2)" }} />
